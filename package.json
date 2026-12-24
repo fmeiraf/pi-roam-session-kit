@@ -6,16 +6,6 @@
 	"peerDependencies": {
 		"@earendil-works/pi-roam": "1.10.0"
 	},
-	"devDependencies": {
-		"@earendil-works/pi-roam": "1.10.0",
-		"typescript": "^6.0.0",
-		"@biomejs/biome": "2.3.5"
-	},
-	"scripts": {
-		"check": "tsc --noEmit && biome check . && pi-roam plugin check",
-		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test test/*.test.ts",
-		"format": "biome format --write ."
-	},
 	"exports": {
 		"./contract": "./contract.ts"
 	},
