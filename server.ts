@@ -14,7 +14,9 @@ import {
 	query,
 	SessionId,
 	str,
+	until,
 	Workspace,
+	withAbortSignal,
 	withTicks,
 } from "@earendil-works/pi-roam/v1";
 import { admitOwner, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
@@ -22,7 +24,6 @@ import { Preferences } from "@earendil-works/pi-roam/v1/server/preferences";
 import {
 	NamerSettings,
 	NamingJob,
-	PaneFocusEnabled,
 	ProjectMarkersEnabled,
 	SessionKitSettings,
 	SessionTabsEnabled,
@@ -61,13 +62,7 @@ const KEY = { key: "namer" } as const;
 
 export default defineFacet((host, self) => {
 	serveProjectColors(host);
-	self.contribute(Preferences, [
-		PaneFocusEnabled,
-		ProjectMarkersEnabled,
-		SessionTabsEnabled,
-		SidebarStylingEnabled,
-		TabsBesideChat,
-	]);
+	self.contribute(Preferences, [ProjectMarkersEnabled, SessionTabsEnabled, SidebarStylingEnabled, TabsBesideChat]);
 	host.serve(Store, (_params, store) => {
 		const config = store.table(Config);
 		const attempts = store.table(Attempts);
@@ -132,12 +127,26 @@ export default defineFacet((host, self) => {
 			const runtime = instance.registry(ServerRuntime);
 			const store = instance.get(Store, {});
 			return {
-				claim: ({ current }, ctx) =>
-					runtime.value.host.root(async (root) => {
+				claim: async ({ current }, ctx) => {
+					const [settings] = (await store.configs.namer.page({}, 1, ctx)).items;
+					if (!settings?.enabled || !settings.model) return null;
+					return runtime.value.host.root(async (root) => {
 						const ws = await root.get(Workspace, { workspace: session });
-						if (ws.info.value.name !== current) return null;
-						return store.claim({ session, current }, ctx);
-					}, ctx),
+						try {
+							// Pi Roam's own first-message name lands independently from the input commit.
+							if (ws.info.value.name !== current) {
+								const signal = AbortSignal.any([
+									AbortSignal.timeout(2000),
+									...(root.abortSignal ? [root.abortSignal] : []),
+								]);
+								await until(ws.info, (info) => info.name === current, withAbortSignal(signal, root));
+							}
+							return ws.info.value.name === current ? store.claim({ session, current }, ctx) : null;
+						} finally {
+							ws.release();
+						}
+					}, ctx);
+				},
 				finish: async ({ current, title }, ctx) => {
 					if (
 						cleanTitle(title) !== title ||

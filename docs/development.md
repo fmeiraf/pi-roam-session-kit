@@ -12,9 +12,9 @@ npm pack --dry-run
 
 The pane controls use native tab markup and layout operations. Tab placement shares Coding’s version-1 area slot; open-session history has its own stored slot. Project naming uses the native make form on Pi Roam 1.10.
 
-For a model not already loaded in the session, `model-bridge.ts` is a version-pinned adapter. Pi Roam 1.10 doesn’t expose a public way to load a separate chat model with revision-bound authorization. The adapter doesn’t read keys from disk or bypass the session’s provider permissions. Recheck these integrations before widening the peer version.
+For the separately selected naming model, `model-bridge.ts` is a version-pinned adapter. Pi Roam 1.10 doesn’t expose a public way to load a separate chat model with revision-bound authorization. The adapter doesn’t read keys from disk or bypass the session’s provider permissions. Recheck these integrations before widening the peer version.
 
-To smoke-test Session Namer, select a second connected model for naming, start a session on your main model, and verify the title changes after the first reply. Repeat with naming disabled and verify the built-in title stays.
+To smoke-test Session Namer, select a second connected model for naming, start a session on your main model, and verify the title can change while the first reply is still running. The naming request should contain only the first typed message. Repeat with naming disabled and verify the built-in title stays.
 
 ## Release packaging
 

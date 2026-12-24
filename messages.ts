@@ -3,7 +3,6 @@ import { sessionKit } from "./plugin.ts";
 export const messages = sessionKit.messages({
 	en: {
 		title: "Session Kit",
-		paneFocus: "Pane Focus",
 		besideChat: "Tabs beside Chat",
 		besideChatDescription:
 			"Open new views next to Chat. Pin a tab to the right; thoughts and tool details open there automatically.",
@@ -21,11 +20,10 @@ export const messages = sessionKit.messages({
 		projectMarkersDescription:
 			"Show project colors on sidebar headings and open tabs, with a subtle tint on the active session.",
 		sessionTabsDescription: "Keep open Coding sessions in a tab bar and return to each session’s last view.",
-		paneDescription: "Show expand and restore controls beside the active tab in a split pane.",
 		namer: "Session Namer",
-		namerDescription: "Give new Coding sessions a short title after their first reply.",
+		namerDescription: "Give new Coding sessions a short title from the first message, without waiting for a reply.",
 		privacy:
-			"When enabled for this Pi, a short excerpt of the opening exchange goes to the selected provider. The model must be available to the session. Manually chosen titles stay as they are.",
+			"When enabled for this Pi, a short excerpt of the first typed message goes to the selected provider. The model must be available to the session. Manually chosen titles stay as they are.",
 		choose: "Choose a fast, low-cost model before enabling Session Namer.",
 		owner: "Only the Pi owner can configure Session Namer.",
 		loading: "Loading Session Namer settings…",

@@ -1,7 +1,7 @@
 import { type FacetSelf, PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
 import {
+	DockToRightIcon,
 	ErrorLine,
-	OpenInFullIcon,
 	RowHeading,
 	RowList,
 	RowNote,
@@ -15,7 +15,6 @@ import {
 import { preferenceSection, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ModelPicker, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
 import {
-	PaneFocusEnabled,
 	ProjectMarkersEnabled,
 	SessionKitSettings,
 	SessionTabsEnabled,
@@ -28,7 +27,7 @@ export function sessionKitSettings(self: FacetSelf) {
 	preferenceSection(self, {
 		name: "session-kit",
 		title: messages.message("title"),
-		icon: OpenInFullIcon,
+		icon: DockToRightIcon,
 		component: Settings,
 	});
 }
@@ -36,8 +35,6 @@ export function sessionKitSettings(self: FacetSelf) {
 function Settings() {
 	const { t } = useMessages(messages);
 	const me = useMe();
-	const [paneFocus, setPaneFocus] = usePreference(PaneFocusEnabled);
-	const paneAction = useAction();
 	const [besideChat, setBesideChat] = usePreference(TabsBesideChat);
 	const besideAction = useAction();
 	const [sessionTabs, setSessionTabs] = usePreference(SessionTabsEnabled);
@@ -49,14 +46,6 @@ function Settings() {
 	return (
 		<>
 			<RowList>
-				<SwitchRow
-					label={t("paneFocus")}
-					description={t("paneDescription")}
-					checked={paneFocus}
-					disabled={paneAction.pending}
-					onChange={(value) => void paneAction.run((ctx) => setPaneFocus(value, ctx))}
-				/>
-				<ErrorLine text={paneAction.error} />
 				<SwitchRow
 					label={t("besideChat")}
 					description={t("besideChatDescription")}

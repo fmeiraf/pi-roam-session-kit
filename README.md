@@ -10,17 +10,17 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.2-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.10.0-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.2-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.10.0-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
 
 ## Features
 
-[New menu and shortcuts](#new-menu-and-shortcuts) · [Sidebar styling](#sidebar-styling) · [Session tabs](#session-tabs) · [Multiple chats](#multiple-chats-and-mentions) · [Pane controls](#view-placement-and-pane-focus) · [Project naming](#project-naming) · [Session naming](#session-naming)
+[New menu and shortcuts](#new-menu-and-shortcuts) · [Sidebar styling](#sidebar-styling) · [Session tabs](#session-tabs) · [Multiple chats](#multiple-chats-and-mentions) · [Docking](#view-placement-and-docking) · [Project naming](#project-naming) · [Session naming](#session-naming)
 
 ### Sidebar styling
 
@@ -70,11 +70,11 @@ On Pi Roam 1.10, these conversations can also appear in the native **Subagents**
 
 </details>
 
-### View placement and Pane Focus
+### View placement and docking
 
-Session Kit opens documents and Settings as tabs beside Chat rather than in a new split. **Pin to the right** and **Move beside Chat** change a view’s placement. **Pane Focus** adds expand and restore arrows beside the active tab title in a desktop split and preserves the previous pane sizes when you restore it. Active view tabs have a small accent in the session’s project color.
+Session Kit opens documents and Settings as tabs beside Chat rather than in a new split. **Pin to the right** and **Move beside Chat** change a view’s placement. Active view tabs have a small accent in the session’s project color.
 
-[![The launch brief starts beside Chat, docks to the right, expands, and restores the split](docs/media/pane-focus.gif)](docs/media/pane-focus.gif)
+[![The launch brief starts beside Chat, docks to the right, then returns to the Chat tab bar](docs/media/pane-docking.gif)](docs/media/pane-docking.gif)
 
 <details>
 <summary>Transcript detail placement</summary>
@@ -93,19 +93,19 @@ Session Kit fills the title in the native **New project** form with the selected
 
 ### Session naming
 
-**Session Namer** can replace Pi Roam’s opening-message title with a short title after the first successful reply in the main chat. It’s off by default. The Pi owner chooses a connected model, which can be different from the chat’s model. Manually chosen titles stay as they are.
+**Session Namer** can replace Pi Roam’s opening-message title with a short title from the first typed message in the main chat, without waiting for an assistant reply. It’s off by default. The Pi owner chooses a connected model, which can be different from the chat’s model. Manually chosen titles stay as they are.
 
-[![The opening keyboard QA prompt becomes the short session title Onboarding keyboard QA](docs/media/session-namer.gif)](docs/media/session-namer.gif)
+[![The opening request becomes Onboarding keyboard QA while the assistant is still working](docs/media/session-namer.gif)](docs/media/session-namer.gif)
 
 <details>
 <summary>What the naming model receives</summary>
 
-When enabled, Session Namer sends a short excerpt of the opening typed request and final reply to the selected provider. It doesn’t send attachments, tool calls or results, or the rest of the transcript. The selected model must be available to the session. If naming fails or is disabled, the original title stays. Existing sessions aren’t renamed in bulk.
+When enabled, Session Namer sends a short excerpt of the first typed request to the selected provider. It doesn’t send the reply, attachments, tool calls or results, or other transcript content. The selected model must be available to the session. If naming fails or is disabled, the original title stays. Existing sessions aren’t renamed in bulk.
 
 </details>
 
-*Captured in Pi Roam 1.10.0 with Session Kit 0.8–0.9, a disposable workspace, and local mock models. Click a preview to enlarge it.*
+*Captured in Pi Roam 1.10.0 with Session Kit 0.9–0.10, a disposable workspace, and local mock models. Click a preview to enlarge it.*
 
 ## Settings
 
-Open **Your settings → Session Kit**. Pane Focus, Tabs beside Chat, Session Tabs, Project markers, and Sidebar styling are on by default. Turn off Sidebar styling to return to Pi Roam’s native look without disabling project colors or inline row actions. [See the settings panel](docs/media/settings.png)
+Open **Your settings → Session Kit**. Tabs beside Chat, Session Tabs, Project markers, and Sidebar styling are on by default. Turn off Sidebar styling to return to Pi Roam’s native look without disabling project colors or inline row actions. [See the settings panel](docs/media/settings.png)

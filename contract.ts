@@ -14,11 +14,6 @@ import { ConversationKey, ModelChoice } from "@earendil-works/pi-roam/v1/harness
 import { defineMentionType } from "@earendil-works/pi-roam/v1/mentions";
 import { sessionKit } from "./plugin.ts";
 
-export const PaneFocusEnabled = sessionKit.preference<boolean>("pane-focus", {
-	version: 1,
-	schema: bool(),
-	default: true,
-});
 export const TitleModel = ModelChoice;
 export const NamerSettings = obj({ enabled: bool(), model: nullable(TitleModel) });
 export const TitleText = str({ min: 1, max: 100 });

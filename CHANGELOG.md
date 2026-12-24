@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.10.0]
+
+- Remove Session Kit’s expand and restore buttons. Keep right docking and Pi Roam’s native zoom command.
+- Start Session Namer in the background on the first typed message. Send only that message’s excerpt, not the assistant’s reply.
+
 ## [0.9.2]
 
 - Remove the inline New Session **+** from project rows. The sidebar New menu and creation shortcuts remain available.
