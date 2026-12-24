@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.2]
+
+- Remove the inline New Session **+** from project rows. The sidebar New menu and creation shortcuts remain available.
+
 ## [0.9.1]
 
 - Move Search from the top of the Coding sidebar to a footer icon beside Settings, including the collapsed rail and compact drawer. Keep the native Search menu and shortcut.

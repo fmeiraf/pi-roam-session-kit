@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.1-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.2-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.2-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -34,7 +34,7 @@ Desktop session rows also get inline **Archive** and **Delete** controls on hove
 
 ### New menu and shortcuts
 
-The sidebar's **New session** button opens a composer in the project shown on the button. The chevron opens a grouped menu for sessions, projects, documents, and other item types. Every project row also has a **+** that goes straight to that project’s composer. No session is created until you send the first message.
+The sidebar's **New session** button opens a composer in the project shown on the button. The chevron opens a grouped menu for sessions, projects, documents, and other item types. No session is created until you send the first message.
 
 | Action | macOS | Windows/Linux |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The sidebar's **New session** button opens a composer in the project shown on th
 
 Hover or focus the relevant controls to see shortcut hints. The menu shows the bindings in effect, including changes made in **Your settings → Keyboard shortcuts**. Browser shortcuts like `⌘ T` and `⌘ P` stay untouched.
 
-[![The New split button and creation menu, with project scope and shortcut hints](docs/media/creation-menu.png)](docs/media/creation-menu.png) · [See the project-row +](docs/media/creation-sidebar.png)
+[![The New split button and creation menu, with project scope and shortcut hints](docs/media/creation-menu.png)](docs/media/creation-menu.png)
 
 ### Session tabs
 

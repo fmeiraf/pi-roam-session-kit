@@ -113,39 +113,12 @@
 	white-space: nowrap;
 }
 
-.projectAction {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-}
-
-.projectAction:empty {
-	display: none;
-}
-
-/* The project + is always visible. The existing menu still appears only on hover/focus on desktop. */
-@media (hover: hover) and (width >= 48rem) {
-	[data-coding-item-of="place"] :has(> [data-coding-row]) :has(> .projectAction) {
-		opacity: 1;
-	}
-
-	[data-coding-item-of="place"]
-		:has(> [data-coding-row]):not(:hover, :focus-within)
-		:has(> .projectAction)
-		> [data-coding-more]:not([data-popup-open]) {
-		opacity: 0;
-		pointer-events: none;
-	}
-}
-
 @media (width < 48rem) {
-	:is(.start, .chevron),
-	.projectAction > button {
+	:is(.start, .chevron) {
 		min-block-size: 2.75rem;
 	}
 
-	.chevron,
-	.projectAction > button {
+	.chevron {
 		min-inline-size: 2.75rem;
 	}
 }

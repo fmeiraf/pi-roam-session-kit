@@ -1,4 +1,4 @@
-import { IconButton, Tooltip } from "@earendil-works/elanor-react";
+import { Tooltip } from "@earendil-works/elanor-react";
 import {
 	checkValue,
 	type FacetSelf,
@@ -29,7 +29,7 @@ import {
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
 import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
-import { type ComponentType, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { type ComponentType, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./creation.module.css";
 import { messages } from "./messages.ts";
@@ -51,10 +51,7 @@ const Document = { name: "pi.markdown-documents.document" as KindName };
 const MAKE = ["info", "makes"] as const;
 const RAIL = "[data-coding-rail]";
 const NATIVE_NEW = `${RAIL} [data-coding-new]:has([data-coding-new-label])`;
-const PLACE = '[data-coding-item-of="place"]';
-const ROW = "[data-coding-row]";
-const MORE = "[data-coding-more]";
-const MOUNTS = `${RAIL}, [data-coding-new], ${PLACE}, ${ROW}, ${MORE}`;
+const MOUNTS = `${RAIL}, [data-coding-new]`;
 type Place = { readonly workspace: WorkspaceId; readonly name: string };
 type Adding = { readonly workspace: WorkspaceId; readonly kind?: KindName };
 
@@ -99,7 +96,6 @@ function CodingCreation() {
 	const [adding, setAdding] = useState<Adding>();
 	const [focus, setFocus] = useState<{ readonly workspace: WorkspaceId }>();
 	const [mounts, setMounts] = useState<readonly HTMLElement[]>([]);
-	const [rows, setRows] = useState<readonly HTMLElement[]>([]);
 
 	function offered(hold: typeof current, kind: { readonly name: KindName }): Place | undefined {
 		if (hold.kind !== "ready" || !hold.held.can.make || !mayMake(hold.held.data.makes, kind)) return undefined;
@@ -154,11 +150,7 @@ function CodingCreation() {
 			const next = [...document.querySelectorAll<HTMLElement>(NATIVE_NEW)].flatMap((button) =>
 				button.parentElement ? [button.parentElement] : [],
 			);
-			const nextRows = [...document.querySelectorAll<HTMLElement>(`${RAIL} ${PLACE} ${ROW}`)].filter((link) =>
-				link.closest("[data-coding-item-of]")?.matches(PLACE),
-			);
 			setMounts((before) => sameNodes(before, next));
-			setRows((before) => sameNodes(before, nextRows));
 		};
 		const observer = new MutationObserver((records) => {
 			if (
@@ -318,18 +310,6 @@ function CodingCreation() {
 						),
 					)
 				: null}
-			{rows.map((link) => {
-				const id = link.dataset.codingRow;
-				return id && checkValue(WorkspaceId, id) === undefined ? (
-					<ProjectStart
-						key={`${id}:${link.closest("[data-coding-drawer-kept]") ? "drawer" : "sidebar"}`}
-						link={link}
-						workspace={id as WorkspaceId}
-						keys={session?.workspace === id ? sessionKeys : null}
-						start={start}
-					/>
-				) : null;
-			})}
 			{adding ? (
 				<AddThing
 					workspace={adding.workspace}
@@ -357,54 +337,6 @@ function sameNodes(before: readonly HTMLElement[], next: readonly HTMLElement[])
 
 function inOverlay() {
 	return Boolean(document.activeElement?.closest('[role="dialog"], [role="menu"]'));
-}
-
-function ProjectStart({
-	link,
-	workspace,
-	keys,
-	start,
-}: {
-	readonly link: HTMLElement;
-	readonly workspace: WorkspaceId;
-	readonly keys: string | null;
-	readonly start: (workspace: WorkspaceId) => void;
-}) {
-	const held = useWorkspace(workspace, MAKE);
-	const { t } = useMessages(messages);
-	const info =
-		held.kind === "ready" &&
-		held.held.data.info.kind === Project.name &&
-		held.held.can.make &&
-		mayMake(held.held.data.makes, SessionWorkspace)
-			? held.held.data.info
-			: undefined;
-	const more = link.parentElement?.querySelector<HTMLElement>(MORE);
-	const [mount, setMount] = useState<HTMLElement>();
-	useLayoutEffect(() => {
-		if (!info || !more?.isConnected) return;
-		const holder = document.createElement("span");
-		holder.className = styles.projectAction;
-		more.before(holder);
-		setMount(holder);
-		return () => holder.remove();
-	}, [info, more]);
-	if (!info || !mount?.isConnected) return null;
-	const label = t("newSessionIn", info.name);
-	return createPortal(
-		<Hint label={label} keys={keys}>
-			<IconButton
-				aria-label={label}
-				density="compact"
-				hierarchy="tertiary"
-				data-sessionkit-project-start=""
-				onClick={() => start(workspace)}
-			>
-				<AddIcon />
-			</IconButton>
-		</Hint>,
-		mount,
-	);
 }
 
 function Hint({

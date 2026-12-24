@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "fmeira.panefocus",
-	"version": "0.9.1",
+	"version": "0.9.2",
 	"title": "Session Kit",
 	"description": "Use project-colored session tabs, keep several chats and shared documents in one session, and name sessions with a model you choose.",
 	"icon": "open_in_full",
