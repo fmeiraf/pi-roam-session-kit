@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.1]
+
+- Ask Session Namer for short, plain-language titles about the main task. Keep Pi Roam’s original title if the model returns a long or slug-like name.
+
 ## [0.10.0]
 
 - Remove Session Kit’s expand and restore buttons. Keep right docking and Pi Roam’s native zoom command.

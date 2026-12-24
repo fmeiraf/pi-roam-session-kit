@@ -2,7 +2,7 @@
 
 **Sidebar styling, session tabs, and pane controls for Pi Roam Coding.**
 
-Session Kit changes how Coding lays out projects, sessions, and views. It also adds separate chats inside a session and two ways to name new work: from a project folder or from a session’s first exchange.
+Session Kit changes how Coding lays out projects, sessions, and views. It also adds separate chats inside a session and two ways to name new work: from a project folder or from a session’s first message.
 
 [Install](#install) · [Features](#features) · [Settings](#settings) · [Changelog](CHANGELOG.md)
 
@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.10.0-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.10.1-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.10.0-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.10.1-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -93,14 +93,14 @@ Session Kit fills the title in the native **New project** form with the selected
 
 ### Session naming
 
-**Session Namer** can replace Pi Roam’s opening-message title with a short title from the first typed message in the main chat, without waiting for an assistant reply. It’s off by default. The Pi owner chooses a connected model, which can be different from the chat’s model. Manually chosen titles stay as they are.
+**Session Namer** can replace Pi Roam’s opening-message title with a short title from the first typed message in the main chat, without waiting for an assistant reply. It’s off by default. The Pi owner chooses a connected model, which can be different from the chat’s model. Titles aim for two to four plain words about the main task, such as **Blue settings animation**. Manually chosen titles stay as they are.
 
 [![The opening request becomes Onboarding keyboard QA while the assistant is still working](docs/media/session-namer.gif)](docs/media/session-namer.gif)
 
 <details>
 <summary>What the naming model receives</summary>
 
-When enabled, Session Namer sends a short excerpt of the first typed request to the selected provider. It doesn’t send the reply, attachments, tool calls or results, or other transcript content. The selected model must be available to the session. If naming fails or is disabled, the original title stays. Existing sessions aren’t renamed in bulk.
+When enabled, Session Namer sends a short excerpt of the first typed request to the selected provider. It doesn’t send the reply, attachments, tool calls or results, or other transcript content. The selected model must be available to the session. If the model returns an overlong or malformed title, or naming is disabled, the original title stays. Existing sessions aren’t renamed in bulk.
 
 </details>
 
