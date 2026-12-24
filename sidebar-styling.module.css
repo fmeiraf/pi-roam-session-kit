@@ -23,14 +23,6 @@
 }
 
 @media (forced-colors: none) {
-	.projectLine {
-		--sessionkit-project-ink: color-mix(
-			in oklab,
-			var(--sessionkit-rail-accent, var(--semantic-color-icon-secondary)) 82%,
-			var(--semantic-color-text-primary)
-		);
-	}
-
 	.sessionLine.sessionLine:has(> [aria-current="page"]) {
 		background: color-mix(
 			in oklab,
@@ -52,21 +44,27 @@
 	inline-size: 1.25rem;
 	block-size: 1.25rem;
 	border-radius: var(--semantic-dimension-radius-small);
-	color: var(--sessionkit-project-ink, var(--semantic-color-icon-secondary));
+	color: var(--semantic-color-icon-secondary);
 }
 
 .projectLine [data-coding-fold][aria-expanded="true"] .projectGlyph {
 	background: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
-/* The project's color stays visible when the native disclosure chevron takes over. */
-.projectLine [data-coding-fold] > span:last-child {
-	color: var(--sessionkit-project-ink, var(--semantic-color-icon-secondary));
+.projectGlyph > svg {
+	inline-size: 1rem;
+	block-size: 1rem;
 }
 
-.projectGlyph > svg {
-	inline-size: 0.9375rem;
-	block-size: 0.9375rem;
+/* The badge uses the exact tab-dot color, even when the native chevron takes over. */
+@media (forced-colors: none) {
+	.projectLine.projectSwatch [data-coding-fold] .projectGlyph,
+	.projectLine.projectSwatch [data-coding-fold] > span:last-child {
+		background: var(--sessionkit-rail-accent);
+		border-radius: var(--semantic-dimension-radius-small);
+		/* The full palette contrasts with this ink in both themes. */
+		color: #15151b;
+	}
 }
 
 /* The native lead still swaps to the chevron on hover, keyboard focus, and touch. */

@@ -32,7 +32,7 @@ Switch between Atlas and Fieldwork using the colored tabs, then return to the Pl
 
 ### Scan the sidebar by project
 
-Bold project names and colored layer icons distinguish projects from their indented sessions. Project color appears once per heading instead of as a dot on every session row. The active row keeps a subtle tint, and the open-session tabs keep their dots. The style follows Pi Roam’s light and dark themes.
+Bold project names and filled layer badges distinguish projects from their indented sessions. Each badge uses the exact color of its project’s tab dots. Project color appears once per heading instead of as a dot on every session row. The active row keeps a subtle tint, and the open-session tabs keep their dots. The style follows Pi Roam’s light and dark themes.
 
 [![The redesigned Coding sidebar in dark and light themes, showing bold Atlas and Fieldwork headings above indented sessions](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
 
@@ -79,10 +79,10 @@ Type **@** and part of a chat’s name to find it under **Chats in this session*
 
 ## Installation
 
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.6.1-install`. From the command line:
+In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.6.2-install`. From the command line:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.6.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.6.2-install
 ```
 
 Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.

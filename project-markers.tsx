@@ -144,10 +144,11 @@ function RailRowAppearance({
 		// The fold's first span holds the normal icon; the next one is the native disclosure chevron.
 		const icon = line.querySelector(":scope > [data-coding-fold] > span:first-child");
 		line.classList.add(sidebar.projectLine);
+		if (accent) line.classList.add(sidebar.projectSwatch);
 		item?.classList.add(sidebar.projectItem);
 		if (icon) setIconMount(icon);
 		return () => {
-			line.classList.remove(sidebar.projectLine);
+			line.classList.remove(sidebar.projectLine, sidebar.projectSwatch);
 			line.style.removeProperty("--sessionkit-rail-accent");
 			item?.classList.remove(sidebar.projectItem);
 		};

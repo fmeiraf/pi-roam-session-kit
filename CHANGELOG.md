@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.2]
+
+- Make the sidebar project icon a filled badge in the exact color of its tab dots. Keep the badge color visible when the disclosure chevron replaces the icon.
+
 ## [0.6.1]
 
 - Show project color once in the sidebar heading, on its layer icon, instead of repeating dots next to every session. Keep the active row’s tint and open-tab markers.
