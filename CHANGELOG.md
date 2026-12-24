@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.0]
+
+- Give session tabs rounded edges and a project-colored wash on the active tab. Add a matching accent to active pane tabs, and keep Chats visible when the session strip scrolls.
+
 ## [0.7.1]
 
 - Reserve a distinct, persistent color per project so sidebar badges and session tabs no longer share a color across projects.

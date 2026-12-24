@@ -47,6 +47,14 @@ function ProjectDot({ location }: { readonly location: ReturnType<typeof useLoca
 	);
 }
 
+/** The same stored color used by a session’s tab dot and its sidebar project badge. */
+export function useSessionProjectColor(session: WorkspaceId | undefined) {
+	const [enabled] = usePreference(ProjectMarkersEnabled);
+	const location = useLocate(enabled && session ? { kind: "workspace", workspace: session } : undefined);
+	const project = location.kind === "ready" ? location.path.findLast((row) => row.kind === Project.name) : undefined;
+	return useProjectColor(project?.workspace);
+}
+
 function useProjectColor(workspace: WorkspaceId | undefined) {
 	const held = useHeld(ProjectColor, workspace ? { workspace } : undefined, ["color"]);
 	const entry = held.kind === "ready" ? held.held : undefined;

@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.7.1-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.8.0-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.7.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.8.0-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -32,7 +32,7 @@ Desktop session rows also get inline **Archive** and **Delete** controls on hove
 
 ### Session tabs
 
-Session Kit adds an **Open sessions** bar to Coding. Tabs carry dots that match their project badges; sessions in Global use neutral dots. The bar remembers open tabs in this browser and restores the last view within a session. Closing a tab doesn’t archive or delete the session.
+Session Kit adds an **Open sessions** bar to Coding. Tabs have softened corners and dots that match their project badges. The active tab uses a wash of that project color; sessions in Global stay neutral. The **Chats** shortcut stays visible as the tabs scroll. The bar remembers open tabs in this browser and restores the last view within a session. Closing a tab doesn’t archive or delete the session.
 
 [![Switching between Atlas and Fieldwork sessions in the added session tab bar](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
 
@@ -57,7 +57,7 @@ On Pi Roam 1.10, these conversations can also appear in the native **Subagents**
 
 ### View placement and Pane Focus
 
-Session Kit opens documents and Settings as tabs beside Chat rather than in a new split. **Pin to the right** and **Move beside Chat** change a view’s placement. **Pane Focus** adds expand and restore arrows beside the active tab title in a desktop split and preserves the previous pane sizes when you restore it.
+Session Kit opens documents and Settings as tabs beside Chat rather than in a new split. **Pin to the right** and **Move beside Chat** change a view’s placement. **Pane Focus** adds expand and restore arrows beside the active tab title in a desktop split and preserves the previous pane sizes when you restore it. Active view tabs have a small accent in the session’s project color.
 
 [![The launch brief starts beside Chat, docks to the right, expands, and restores the split](docs/media/pane-focus.gif)](docs/media/pane-focus.gif)
 
@@ -89,7 +89,7 @@ When enabled, Session Namer sends a short excerpt of the opening typed request a
 
 </details>
 
-*Captured in Pi Roam 1.10.0 with Session Kit 0.7.1, a disposable workspace, and local mock models. Click a preview to enlarge it.*
+*Captured in Pi Roam 1.10.0 with Session Kit 0.8.0, a disposable workspace, and local mock models. Click a preview to enlarge it.*
 
 ## Settings
 

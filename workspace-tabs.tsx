@@ -23,7 +23,7 @@ import { createPortal } from "react-dom";
 import { type Area, CHAT, isInChatGroup, isTranscriptDetail, parseArea, placeNew, toggleDock } from "./area-layout.ts";
 import { SessionTabsEnabled, TabsBesideChat } from "./contract.ts";
 import { sessionKit } from "./plugin.ts";
-import { ProjectMark } from "./project-markers.tsx";
+import { ProjectMark, useSessionProjectColor } from "./project-markers.tsx";
 import { ChatsPanel } from "./session-chats.tsx";
 import styles from "./workspace-tabs.module.css";
 
@@ -204,6 +204,17 @@ function SessionStrip({
 	const links = useLinks();
 	const me = useMe();
 
+	const accent = useSessionProjectColor(active);
+	useLayoutEffect(() => {
+		if (!accent) return;
+		frame.style.setProperty("--sessionkit-tab-accent", accent);
+		frame.setAttribute("data-sessionkit-tab-accent", "");
+		return () => {
+			frame.style.removeProperty("--sessionkit-tab-accent");
+			frame.removeAttribute("data-sessionkit-tab-accent");
+		};
+	}, [accent, frame]);
+
 	const current = useRef<HTMLAnchorElement>(null);
 	// Save the current in-session location, including its selected document or Settings tab.
 	useEffect(() => {
@@ -237,19 +248,21 @@ function SessionStrip({
 	}
 	return createPortal(
 		<nav aria-label="Open sessions" className={styles.strip} data-sessionkit-strip="">
-			{tabs.map((tab) => (
-				<SessionLink
-					key={tab.session}
-					tab={tab}
-					active={tab.session === active}
-					current={tab.session === active ? current : undefined}
-					href={links.href(
-						{ kind: "workspace", workspace: tab.session },
-						{ kind: "app", app: CODING, piece: tab.piece },
-					)}
-					close={() => close(tab)}
-				/>
-			))}
+			<div className={styles.sessions} data-sessionkit-session-tabs="">
+				{tabs.map((tab) => (
+					<SessionLink
+						key={tab.session}
+						tab={tab}
+						active={tab.session === active}
+						current={tab.session === active ? current : undefined}
+						href={links.href(
+							{ kind: "workspace", workspace: tab.session },
+							{ kind: "app", app: CODING, piece: tab.piece },
+						)}
+						close={() => close(tab)}
+					/>
+				))}
+			</div>
 			{active ? (
 				<button
 					className={styles.chatsShortcut}
