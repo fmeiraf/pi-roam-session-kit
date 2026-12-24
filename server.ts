@@ -32,6 +32,7 @@ import {
 	TitleText,
 } from "./contract.ts";
 import { sessionKit } from "./plugin.ts";
+import { serveProjectColors } from "./project-colors-server.ts";
 import { cleanTitle } from "./title.ts";
 
 const Config = sessionKit.table("config", {
@@ -59,6 +60,7 @@ const DEFAULT = { enabled: false, model: null } as const;
 const KEY = { key: "namer" } as const;
 
 export default defineFacet((host, self) => {
+	serveProjectColors(host);
 	self.contribute(Preferences, [
 		PaneFocusEnabled,
 		ProjectMarkersEnabled,

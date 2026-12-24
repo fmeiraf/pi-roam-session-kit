@@ -1,4 +1,15 @@
-import { arr, bool, method, nullable, obj, Server, Session, SessionId, str } from "@earendil-works/pi-roam/v1";
+import {
+	arr,
+	bool,
+	method,
+	nullable,
+	obj,
+	Server,
+	Session,
+	SessionId,
+	str,
+	WorkspaceId,
+} from "@earendil-works/pi-roam/v1";
 import { ConversationKey, ModelChoice } from "@earendil-works/pi-roam/v1/harness";
 import { defineMentionType } from "@earendil-works/pi-roam/v1/mentions";
 import { sessionKit } from "./plugin.ts";
@@ -58,6 +69,17 @@ export const ProjectMarkersEnabled = sessionKit.preference<boolean>("project-mar
 	version: 1,
 	schema: bool(),
 	default: true,
+});
+
+/** Server-assigned project accent. Only the project it belongs to is queried. */
+export const ProjectColorValue = str({ min: 1, max: 40 });
+export const ProjectColor = sessionKit.remote("project-color", {
+	version: 1,
+	params: { workspace: WorkspaceId },
+	hostAddress: () => Server(),
+	admission: obj({}),
+	state: { color: nullable(ProjectColorValue) },
+	methods: { ensure: method(obj({})) },
 });
 
 export const MAX_CHATS = 48;

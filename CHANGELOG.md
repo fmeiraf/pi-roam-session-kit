@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.1]
+
+- Reserve a distinct, persistent color per project so sidebar badges and session tabs no longer share a color across projects.
+- Use smaller sidebar type and tighter row spacing while retaining compact-drawer touch targets.
+
 ## [0.7.0]
 
 - Suggest the selected folder’s name in the native New Project form without overwriting a name you type.

@@ -1,11 +1,11 @@
 import { checkValue, type FacetSelf, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { LayersIcon, pageHold, useLocate } from "@earendil-works/pi-roam/v1/web";
+import { LayersIcon, pageHold, useAction, useHeld, useLocate } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { type CSSProperties, useEffect, useLayoutEffect, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ProjectMarkersEnabled, SidebarStylingEnabled } from "./contract.ts";
+import { ProjectColor, ProjectMarkersEnabled, SidebarStylingEnabled } from "./contract.ts";
 import styles from "./project-markers.module.css";
 import sidebar from "./sidebar-styling.module.css";
 
@@ -13,7 +13,6 @@ const NATIVE_NAME = "[data-coding-row-name]";
 const NATIVE_ROW = "[data-coding-row]";
 const SELECTOR = `:is([data-coding-item-of], [data-coding-pinned-item]) ${NATIVE_ROW} ${NATIVE_NAME}`;
 const STRUCTURE = `[data-coding-item-of], [data-coding-pinned-item], ${NATIVE_ROW}, ${NATIVE_NAME}`;
-const PALETTE = ["#e06873", "#c8882c", "#4a9d70", "#389aac", "#5d8ee0", "#966cce", "#c35e9b", "#83a342"] as const;
 
 export function projectMarkers(self: FacetSelf) {
 	pageHold(self, RailProjectMarks);
@@ -29,28 +28,37 @@ function LocatedProjectMark({ workspace }: { readonly workspace: WorkspaceId }) 
 }
 
 function ProjectDot({ location }: { readonly location: ReturnType<typeof useLocate> }) {
+	const project = location.kind === "ready" ? location.path.findLast((row) => row.kind === Project.name) : undefined;
+	const color = useProjectColor(project?.workspace);
 	if (location.kind !== "ready") return null;
 	const own = location.path.at(-1);
 	if (own?.kind !== Project.name && own?.kind !== SessionWorkspace.name) return null;
-	const project = location.path.findLast((row) => row.kind === Project.name);
+	if (project && !color) return null;
 	const label = project ? `Project: ${project.name}` : "No project";
-	const color = project ? colorOf(project.workspace) : "var(--semantic-color-text-secondary)";
 	return (
 		<span
 			aria-label={label}
 			role="img"
 			title={label}
 			className={styles.dot}
-			style={{ "--sessionkit-project-color": color } as CSSProperties}
+			style={{ "--sessionkit-project-color": color ?? "var(--semantic-color-text-secondary)" } as CSSProperties}
 			data-sessionkit-project={project?.workspace ?? ""}
 		/>
 	);
 }
 
-function colorOf(key: string) {
-	let hash = 2166136261;
-	for (const letter of key) hash = Math.imul(hash ^ letter.charCodeAt(0), 16777619);
-	return PALETTE[(hash >>> 0) % PALETTE.length];
+function useProjectColor(workspace: WorkspaceId | undefined) {
+	const held = useHeld(ProjectColor, workspace ? { workspace } : undefined, ["color"]);
+	const entry = held.kind === "ready" ? held.held : undefined;
+	const { run } = useAction(entry?.plain);
+	const requested = useRef<WorkspaceId | undefined>(undefined);
+	const color = entry?.data.color;
+	useEffect(() => {
+		if (!entry || color !== null || requested.current === workspace) return;
+		requested.current = workspace;
+		void run((ctx) => entry.plain.ensure({}, ctx));
+	}, [color, entry, run, workspace]);
+	return color ?? undefined;
 }
 
 function RailProjectMarks() {
@@ -114,7 +122,7 @@ function RailRowAppearance({
 	const kind = location.kind === "ready" ? location.path.at(-1)?.kind : undefined;
 	const project =
 		markers && location.kind === "ready" ? location.path.findLast((row) => row.kind === Project.name) : undefined;
-	const accent = project && colorOf(project.workspace);
+	const accent = useProjectColor(project?.workspace);
 	const showProjectDot = markers && !styled && kind === Project.name;
 	const [markMount, setMarkMount] = useState<HTMLElement>();
 	const [iconMount, setIconMount] = useState<Element>();
