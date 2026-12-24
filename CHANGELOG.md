@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0]
+
+- Give the Coding sidebar bolder project headings, layer icons, indented session rows, and a subtle project tint on the active session. Sidebar styling can be turned off independently of project markers.
+
 ## [0.5.1]
 
 - Keep sidebar project markers visible after live session title changes, including a new session’s automatic title. Show the same marker on the project row and its session rows and tabs.

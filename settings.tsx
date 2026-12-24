@@ -19,6 +19,7 @@ import {
 	ProjectMarkersEnabled,
 	SessionKitSettings,
 	SessionTabsEnabled,
+	SidebarStylingEnabled,
 	TabsBesideChat,
 } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -43,6 +44,8 @@ function Settings() {
 	const tabsAction = useAction();
 	const [projectMarks, setProjectMarks] = usePreference(ProjectMarkersEnabled);
 	const marksAction = useAction();
+	const [sidebarStyling, setSidebarStyling] = usePreference(SidebarStylingEnabled);
+	const sidebarAction = useAction();
 	return (
 		<>
 			<RowList>
@@ -78,6 +81,14 @@ function Settings() {
 					onChange={(value) => void marksAction.run((ctx) => setProjectMarks(value, ctx))}
 				/>
 				<ErrorLine text={marksAction.error} />
+				<SwitchRow
+					label={t("sidebarStyling")}
+					description={t("sidebarStylingDescription")}
+					checked={sidebarStyling}
+					disabled={sidebarAction.pending}
+					onChange={(value) => void sidebarAction.run((ctx) => setSidebarStyling(value, ctx))}
+				/>
+				<ErrorLine text={sidebarAction.error} />
 			</RowList>
 			<RowList>
 				<RowHeading>{t("namer")}</RowHeading>

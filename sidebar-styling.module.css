@@ -1,0 +1,63 @@
+/* Keep the native rail grid, hit targets, focus and layout. These are visual roles, not new controls. */
+.projectItem {
+	margin-block-start: 0.375rem;
+}
+
+.projectLine.projectLine,
+.sessionLine.sessionLine {
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.projectLine > [data-coding-row] [data-coding-row-name] {
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	color: var(--semantic-color-text-primary);
+}
+
+.sessionLine > [data-coding-row]:not([aria-current="page"]) [data-coding-row-name] {
+	color: var(--semantic-color-text-secondary);
+}
+
+.projectItem .sessionLine > [data-coding-row] {
+	padding-inline-start: 0.375rem;
+}
+
+@media (forced-colors: none) {
+	.sessionLine.sessionLine:has(> [aria-current="page"]) {
+		background: color-mix(
+			in oklab,
+			var(--semantic-color-background-fill-ghost-neutral-active),
+			var(--sessionkit-rail-accent, var(--semantic-color-background-fill-ghost-neutral-active)) 16%
+		);
+	}
+}
+
+@media (width >= 48rem) {
+	.projectLine.projectLine {
+		min-block-size: 2.25rem;
+	}
+}
+
+.projectGlyph {
+	display: grid;
+	place-items: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-icon-secondary);
+}
+
+.projectLine [data-coding-fold][aria-expanded="true"] .projectGlyph {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.projectGlyph > svg {
+	inline-size: 0.9375rem;
+	block-size: 0.9375rem;
+}
+
+/* The native lead still swaps to the chevron on hover, keyboard focus, and touch. */
+.projectLine [data-coding-fold] > span:has(> .projectGlyph) > svg {
+	display: none;
+}

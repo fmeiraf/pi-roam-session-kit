@@ -26,6 +26,7 @@ import {
 	ProjectMarkersEnabled,
 	SessionKitSettings,
 	SessionTabsEnabled,
+	SidebarStylingEnabled,
 	TabsBesideChat,
 	TitleModel,
 	TitleText,
@@ -58,7 +59,13 @@ const DEFAULT = { enabled: false, model: null } as const;
 const KEY = { key: "namer" } as const;
 
 export default defineFacet((host, self) => {
-	self.contribute(Preferences, [PaneFocusEnabled, ProjectMarkersEnabled, SessionTabsEnabled, TabsBesideChat]);
+	self.contribute(Preferences, [
+		PaneFocusEnabled,
+		ProjectMarkersEnabled,
+		SessionTabsEnabled,
+		SidebarStylingEnabled,
+		TabsBesideChat,
+	]);
 	host.serve(Store, (_params, store) => {
 		const config = store.table(Config);
 		const attempts = store.table(Attempts);

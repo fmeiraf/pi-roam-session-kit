@@ -48,6 +48,12 @@ export const SessionTabsEnabled = sessionKit.preference<boolean>("session-tabs",
 	default: true,
 });
 
+export const SidebarStylingEnabled = sessionKit.preference<boolean>("sidebar-styling", {
+	version: 1,
+	schema: bool(),
+	default: true,
+});
+
 export const ProjectMarkersEnabled = sessionKit.preference<boolean>("project-markers", {
 	version: 1,
 	schema: bool(),

@@ -30,6 +30,12 @@ Switch between Atlas and Fieldwork using the colored tabs, then return to the Pl
 
 [![Switching between blue Atlas tabs and an amber Fieldwork tab, then returning to the last view in Launch review](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
 
+### Scan the sidebar by project
+
+Bold project names and layer icons distinguish projects from their indented sessions. The active session uses a subtle tint of its project color. The style follows Pi Roam’s light and dark themes.
+
+[![The redesigned Coding sidebar in dark and light themes, showing bold Atlas and Fieldwork headings above indented sessions](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
+
 ### Archive or delete from the sidebar
 
 Hover a session in the desktop Coding sidebar or Tab to its controls. **Archive** moves it to the **Archive** section, where it can be restored. **Delete** asks first and permanently removes the session and its contents. Both actions use Pi Roam’s existing permissions. On narrow screens, use the row’s **⋯** menu.
@@ -58,6 +64,7 @@ With Session Namer enabled, Studio Chat answers the first message and the separa
 - **Tabs beside Chat** (on by default). New Coding views, including documents and Session Settings, open in the same tab bar as Chat. Use **Pin to the right** beside an active view’s name to show it next to Chat, and **Move beside Chat** to bring it back. Thoughts, tool calls, compaction summaries, and handoff notes open on the right automatically. Existing manual splits are left alone.
 - **Session Tabs** (on by default). Opening a session in Coding adds it to the **Open sessions** bar. Switch there to return to the last view you had selected. The × removes a tab, not the session or its work. Open tabs are remembered in this browser. Switching uses Pi Roam’s normal session navigation; it doesn’t keep inactive session views mounted.
 - **Project markers** (on by default). The project row, its session rows, and their open tabs share one color. Renaming a session, manually or with Session Namer, doesn’t change its marker. Hover a marker for the project’s name. Sessions in Global show a neutral dot. Colors follow the project a session belongs to, not the chat’s current working directory.
+- **Sidebar styling** (on by default, per person). Use heavier project headings, layer icons, and quieter session rows. Turn it off to keep Pi Roam’s native sidebar styling without changing markers or row actions.
 - **Session Namer** (off by default, Pi owner only). Pick a fast, low-cost model from a connected provider, then turn it on. If your chosen provider lists Terra, you can pick it; no model is hard-coded. Keep thinking off or minimal for speed and cost. The naming model can be different from the model in the composer.
 
 After the first successful reply in a session’s main conversation, Session Namer can replace Pi Roam’s first-message title. It sends a short excerpt of the first typed request and final reply to the selected provider. It does not include attachments, tool calls or results, or the rest of the transcript. The selected provider must be available to that session. It does not run a batch over existing sessions, switch providers on failure, or replace a title that differs from the original first-message title. If naming fails or is switched off, Pi Roam’s original name remains.
@@ -72,10 +79,10 @@ Type **@** and part of a chat’s name to find it under **Chats in this session*
 
 ## Installation
 
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.5.1-install`. From the command line:
+In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.6.0-install`. From the command line:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.5.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.6.0-install
 ```
 
 Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.

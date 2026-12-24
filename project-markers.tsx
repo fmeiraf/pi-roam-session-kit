@@ -1,12 +1,13 @@
 import { checkValue, type FacetSelf, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { pageHold, useLocate } from "@earendil-works/pi-roam/v1/web";
+import { LayersIcon, pageHold, useLocate } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { type CSSProperties, useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ProjectMarkersEnabled } from "./contract.ts";
+import { ProjectMarkersEnabled, SidebarStylingEnabled } from "./contract.ts";
 import styles from "./project-markers.module.css";
+import sidebar from "./sidebar-styling.module.css";
 
 const NATIVE_NAME = "[data-coding-row-name]";
 const NATIVE_ROW = "[data-coding-row]";
@@ -24,11 +25,14 @@ export function ProjectMark({ session }: { readonly session: WorkspaceId }) {
 }
 
 function LocatedProjectMark({ workspace }: { readonly workspace: WorkspaceId }) {
-	const located = useLocate({ kind: "workspace", workspace });
-	if (located.kind !== "ready") return null;
-	const own = located.path.at(-1);
+	return <ProjectDot location={useLocate({ kind: "workspace", workspace })} />;
+}
+
+function ProjectDot({ location }: { readonly location: ReturnType<typeof useLocate> }) {
+	if (location.kind !== "ready") return null;
+	const own = location.path.at(-1);
 	if (own?.kind !== Project.name && own?.kind !== SessionWorkspace.name) return null;
-	const project = located.path.findLast((row) => row.kind === Project.name);
+	const project = location.path.findLast((row) => row.kind === Project.name);
 	const label = project ? `Project: ${project.name}` : "No project";
 	const color = project ? colorOf(project.workspace) : "var(--semantic-color-text-secondary)";
 	return (
@@ -51,10 +55,11 @@ function colorOf(key: string) {
 
 function RailProjectMarks() {
 	const [enabled] = usePreference(ProjectMarkersEnabled);
-	return enabled ? <RailMarks /> : null;
+	const [styled] = usePreference(SidebarStylingEnabled);
+	return enabled || styled ? <RailMarks markers={enabled} styled={styled} /> : null;
 }
 
-function RailMarks() {
+function RailMarks({ markers, styled }: { readonly markers: boolean; readonly styled: boolean }) {
 	const [names, setNames] = useState<readonly HTMLElement[]>([]);
 	useEffect(() => {
 		function scan() {
@@ -82,20 +87,80 @@ function RailMarks() {
 		const workspace = row?.dataset.codingRow;
 		if (!workspace || checkValue(WorkspaceId, workspace) !== undefined) return null;
 		const group = row?.closest("[data-coding-pinned-item]") ? "pinned" : "main";
-		return <RailMark key={`${group}:${workspace}`} name={name} workspace={workspace as WorkspaceId} />;
+		return (
+			<RailRowAppearance
+				key={`${group}:${workspace}`}
+				name={name}
+				workspace={workspace as WorkspaceId}
+				markers={markers}
+				styled={styled}
+			/>
+		);
 	});
 }
 
-function RailMark({ name, workspace }: { readonly name: HTMLElement; readonly workspace: WorkspaceId }) {
-	const [mount, setMount] = useState<HTMLElement>();
+function RailRowAppearance({
+	name,
+	workspace,
+	markers,
+	styled,
+}: {
+	readonly name: HTMLElement;
+	readonly workspace: WorkspaceId;
+	readonly markers: boolean;
+	readonly styled: boolean;
+}) {
+	const location = useLocate({ kind: "workspace", workspace });
+	const kind = location.kind === "ready" ? location.path.at(-1)?.kind : undefined;
+	const project =
+		markers && location.kind === "ready" ? location.path.findLast((row) => row.kind === Project.name) : undefined;
+	const accent = project && colorOf(project.workspace);
+	const [markMount, setMarkMount] = useState<HTMLElement>();
+	const [iconMount, setIconMount] = useState<Element>();
 	useLayoutEffect(() => {
-		if (!name.isConnected) return;
+		if (!markers || !name.isConnected) return;
 		// A native title update replaces the name's textContent, so never mount inside it.
 		const mount = document.createElement("span");
 		mount.className = styles.railMount;
 		name.before(mount);
-		setMount(mount);
+		setMarkMount(mount);
 		return () => mount.remove();
-	}, [name]);
-	return mount?.isConnected ? createPortal(<LocatedProjectMark workspace={workspace} />, mount) : null;
+	}, [markers, name]);
+	useLayoutEffect(() => {
+		if (!styled || (kind !== Project.name && kind !== SessionWorkspace.name)) return;
+		const link = name.closest(NATIVE_ROW);
+		const line = link?.parentElement;
+		if (!line) return;
+		if (kind === SessionWorkspace.name) {
+			line.classList.add(sidebar.sessionLine);
+			if (accent) line.style.setProperty("--sessionkit-rail-accent", accent);
+			return () => {
+				line.classList.remove(sidebar.sessionLine);
+				line.style.removeProperty("--sessionkit-rail-accent");
+			};
+		}
+		const item = link.closest('[data-coding-item-of="place"]');
+		// The fold's first span holds the normal icon; the next one is the native disclosure chevron.
+		const icon = line.querySelector(":scope > [data-coding-fold] > span:first-child");
+		line.classList.add(sidebar.projectLine);
+		item?.classList.add(sidebar.projectItem);
+		if (icon) setIconMount(icon);
+		return () => {
+			line.classList.remove(sidebar.projectLine);
+			item?.classList.remove(sidebar.projectItem);
+		};
+	}, [accent, kind, name, styled]);
+	return (
+		<>
+			{markers && markMount?.isConnected ? createPortal(<ProjectDot location={location} />, markMount) : null}
+			{styled && iconMount?.isConnected
+				? createPortal(
+						<span className={sidebar.projectGlyph} aria-hidden="true">
+							<LayersIcon />
+						</span>,
+						iconMount,
+					)
+				: null}
+		</>
+	);
 }

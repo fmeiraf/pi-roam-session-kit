@@ -15,6 +15,8 @@ export const messages = sessionKit.messages({
 		confirmDeleteSession: (name: string) => `Delete “${name}”?`,
 		deleteSessionWarning:
 			"This permanently deletes the session, including its chats, documents, and other contents. It can’t be undone.",
+		sidebarStyling: "Sidebar styling",
+		sidebarStylingDescription: "Show stronger project headings, layer icons, and quieter session rows in Coding.",
 		projectMarkers: "Project markers",
 		projectMarkersDescription: "Show matching project colors in the session tabs and sidebar.",
 		sessionTabsDescription: "Keep open Coding sessions in a tab bar and return to each session’s last view.",
