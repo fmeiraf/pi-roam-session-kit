@@ -1,0 +1,21 @@
+/* Hide the old entry only when this specific rail has its footer replacement. */
+:is([data-coding-sidebar], [data-coding-drawer-kept]):has([data-sessionkit-footer-search] > button)
+	:is([data-coding-rail-actions], [data-coding-compact-top])
+	[data-command-menu-button] {
+	display: none;
+}
+
+.slot {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+}
+
+.slot:empty {
+	display: none;
+}
+
+.touch {
+	min-inline-size: 2.75rem;
+	min-block-size: 2.75rem;
+}

@@ -19,6 +19,7 @@ import { messages } from "./messages.ts";
 import { projectMarkers } from "./project-markers.tsx";
 import { projectNameFromFolder } from "./project-name-web.tsx";
 import { railSessionActions } from "./rail-session-actions.tsx";
+import { searchFooter } from "./search-footer.tsx";
 import { sessionChatsViews } from "./session-chats.tsx";
 import { sessionKitSettings } from "./settings.tsx";
 import { WorkspaceTabsHold } from "./workspace-tabs.tsx";
@@ -32,6 +33,7 @@ export default defineFacet((_host, self) => {
 	projectMarkers(self);
 	projectNameFromFolder(self);
 	creation(self);
+	searchFooter(self);
 	railSessionActions(self);
 	sessionKitSettings(self);
 	sessionChatsViews(self);

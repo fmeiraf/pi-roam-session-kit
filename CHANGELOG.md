@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.1]
+
+- Move Search from the top of the Coding sidebar to a footer icon beside Settings, including the collapsed rail and compact drawer. Keep the native Search menu and shortcut.
+
 ## [0.9.0]
 
 - Split the Coding sidebar’s New control into a contextual New session action and a grouped creation menu. Add a direct session composer shortcut on project rows.

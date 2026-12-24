@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.0-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.1-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.0-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.1-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -29,6 +29,8 @@ Session Kit gives Coding’s sidebar compact typography, bold project headings, 
 [![Current sidebar in dark and light modes with filled project badges and a tinted active session](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
 
 Desktop session rows also get inline **Archive** and **Delete** controls on hover and keyboard focus. Archive is reversible; Delete asks for confirmation. On narrow screens, these actions stay in the native row menu. [See the inline controls](docs/media/sidebar-actions.png)
+
+**Search** sits in the sidebar footer next to Settings, keeping the project list clear. The magnifying glass opens Pi Roam’s existing Search menu, as does `⌘ K` (`Ctrl K` on Windows/Linux). [See the footer](docs/media/sidebar-search.png)
 
 ### New menu and shortcuts
 
