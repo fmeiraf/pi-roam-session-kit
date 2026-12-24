@@ -36,6 +36,10 @@ Bold project names and filled layer badges distinguish projects from their inden
 
 [![The redesigned Coding sidebar in dark and light themes, showing bold Atlas and Fieldwork headings above indented sessions](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
 
+### Name a project from its folder
+
+In **New project**, choose a folder and the form uses its name by default. The title is still editable. If you type your own name, changing folders won’t overwrite it.
+
 ### Archive or delete from the sidebar
 
 Hover a session in the desktop Coding sidebar or Tab to its controls. **Archive** moves it to the **Archive** section, where it can be restored. **Delete** asks first and permanently removes the session and its contents. Both actions use Pi Roam’s existing permissions. On narrow screens, use the row’s **⋯** menu.
@@ -79,10 +83,10 @@ Type **@** and part of a chat’s name to find it under **Chats in this session*
 
 ## Installation
 
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.6.2-install`. From the command line:
+In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.7.0-install`. From the command line:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.6.2-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.7.0-install
 ```
 
 Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.

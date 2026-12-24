@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0]
+
+- Suggest the selected folder’s name in the native New Project form without overwriting a name you type.
+
 ## [0.6.2]
 
 - Make the sidebar project icon a filled badge in the exact color of its tab dots. Keep the badge color visible when the disclosure chevron replaces the icon.

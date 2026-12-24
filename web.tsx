@@ -16,6 +16,7 @@ import { chatMentionPage } from "./chat-mention-web.tsx";
 import { PaneFocusEnabled } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { projectMarkers } from "./project-markers.tsx";
+import { projectNameFromFolder } from "./project-name-web.tsx";
 import { railSessionActions } from "./rail-session-actions.tsx";
 import { sessionChatsViews } from "./session-chats.tsx";
 import { sessionKitSettings } from "./settings.tsx";
@@ -26,6 +27,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, PaneFocusHold);
 	pageHold(self, WorkspaceTabsHold);
 	projectMarkers(self);
+	projectNameFromFolder(self);
 	railSessionActions(self);
 	sessionKitSettings(self);
 	sessionChatsViews(self);
