@@ -1,0 +1,27 @@
+# Changelog
+
+## [0.4.1]
+
+- Add searchable chat mentions to the composer’s `@` picker. Sent mentions open the named chat and include its identity without copying its transcript.
+
+## [0.4.0]
+
+- Add matching project markers to session tabs and the Coding sidebar.
+- Add fresh, named conversations within a session, with their own history and model and shared session documents.
+
+## [0.3.0]
+
+- Place new views beside Chat by default, with controls to pin them on the right and move them back.
+- Keep transcript details (thoughts, tool calls, summaries, and handoff notes) opening on the right.
+- Add a session tab bar that remembers open sessions and their last selected views.
+
+## [0.2.0]
+
+- Rename Pane Focus to Session Kit without changing its plugin ID.
+- Move the expand and restore control next to the active tab title.
+- Add independent Pane Focus and Session Namer controls in Your settings.
+- Add opt-in titles for new sessions using a connected model chosen by the Pi owner.
+
+## [0.1.0]
+
+- Add an expand and restore control to desktop Coding split panes.

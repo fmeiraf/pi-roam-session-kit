@@ -1,0 +1,122 @@
+.strip {
+	--app-region: no-drag;
+
+	align-items: stretch;
+	background: var(--semantic-color-background-surface);
+	border-block-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	display: flex;
+	flex: none;
+	min-inline-size: 0;
+	order: -1;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+/* The session strip takes its own row. Keep the host's title row above it and the native pane tabs below. */
+[data-coding-session] > .strip {
+	margin-block-start: var(--title-row-block-size, 0px);
+}
+
+[data-coding-session]:has(> .strip) > [data-coding-area] {
+	--title-row-block-size: 0px;
+}
+
+.session {
+	align-items: center;
+	border-inline-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	display: flex;
+	flex: 0 0 auto;
+	max-inline-size: 18rem;
+	min-inline-size: 5rem;
+}
+
+.session[data-current] {
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	box-shadow: inset 0 var(--semantic-dimension-border-width-medium) var(--semantic-color-background-fill-selected);
+}
+
+.link {
+	align-items: center;
+	align-self: stretch;
+	color: inherit;
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	flex: 1;
+	font: var(--semantic-typography-ui-secondary);
+	min-block-size: var(--semantic-dimension-size-large);
+	min-inline-size: 0;
+	overflow: hidden;
+	padding-inline: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-x-small);
+	text-decoration: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sessionName {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.link:hover {
+	color: var(--semantic-color-text-primary);
+	text-decoration: underline;
+}
+
+.link:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.close {
+	flex: none;
+	margin-inline-end: var(--semantic-dimension-space-padding-x-small);
+}
+
+.dock {
+	--app-region: no-drag;
+
+	align-self: center;
+	flex: none;
+	order: -1;
+}
+
+[data-pane-tab]:has(> .dock) > [role="tab"] {
+	order: -1;
+}
+
+.undock {
+	transform: scaleX(-1);
+}
+
+.chatsShortcut {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+	display: flex;
+	flex: none;
+	font: var(--semantic-typography-ui-secondary);
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-inline-start: auto;
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+}
+
+.chatsShortcut:hover {
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+.chatsShortcut:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.chatsShortcut svg {
+	block-size: 1rem;
+	inline-size: 1rem;
+}

@@ -1,0 +1,44 @@
+.manager {
+	margin-inline: auto;
+	max-inline-size: 38rem;
+	inline-size: 100%;
+}
+
+.create {
+	align-items: end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin-block-start: var(--semantic-dimension-space-padding-medium);
+}
+
+.label {
+	display: grid;
+	flex: 1 1 13rem;
+	font: var(--semantic-typography-ui-secondary);
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.input {
+	background: var(--semantic-color-background-surface);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	min-block-size: var(--semantic-dimension-size-large);
+	min-inline-size: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+.input:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.chat {
+	block-size: 100%;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-block-size: 0;
+	min-inline-size: 0;
+}

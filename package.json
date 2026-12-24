@@ -1,0 +1,45 @@
+{
+	"name": "@fmeiraf/pi-roam-session-kit",
+	"version": "0.4.1",
+	"private": true,
+	"type": "module",
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "1.10.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.10.0",
+		"typescript": "^6.0.0",
+		"@biomejs/biome": "2.3.5"
+	},
+	"scripts": {
+		"check": "tsc --noEmit && biome check . && pi-roam plugin check",
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test test/*.test.ts",
+		"format": "biome format --write ."
+	},
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"description": "Project-colored session tabs, shared documents and multiple chats, pane controls, and automatic session naming for Pi Roam.",
+	"license": "UNLICENSED",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fmeiraf/pi-roam-session-kit.git"
+	},
+	"homepage": "https://github.com/fmeiraf/pi-roam-session-kit#readme",
+	"bugs": {
+		"url": "https://github.com/fmeiraf/pi-roam-session-kit/issues"
+	},
+	"keywords": [
+		"pi-roam",
+		"pi-roam-plugin",
+		"session-tabs",
+		"session-kit"
+	],
+	"files": [
+		"plugin.json",
+		"*.ts",
+		"*.tsx",
+		"*.module.css",
+		"CHANGELOG.md"
+	]
+}

@@ -1,0 +1,20 @@
+.dot {
+	background: var(--sessionkit-project-color);
+	border-radius: 50%;
+	display: inline-block;
+	flex: none;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+}
+
+.railDot {
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	position: absolute;
+	transform: translateY(-50%);
+}
+
+[data-coding-row-name]:has(> .railDot) {
+	position: relative;
+	padding-inline-start: 0.9rem;
+}
