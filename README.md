@@ -1,104 +1,88 @@
 # Session Kit
 
-Optional improvements for Pi Roam Coding: project-colored session tabs, multiple chats with shared documents, view placement, and short titles for new sessions.
+**Switch projects without losing your place. Keep different conversations close to the same work.**
 
-[Install Session Kit](#installation) · [See it in action](#see-it-in-action) · [Read the settings guide](#your-settings--session-kit)
+Session Kit extends the Coding app in Pi Roam. Keep the sessions you’re using in tabs, open a fresh chat for a second line of work, and leave the reference document where you can see it.
 
-[![Pi Roam Coding with project-colored session tabs, the Planning chat selected, and the shared Atlas launch brief open on the right](docs/media/overview.png)](docs/media/overview.png)
+[Install](#install) · [Take the tour](#take-the-tour) · [Settings](#settings) · [Changelog](CHANGELOG.md)
 
-## See it in action
+[![Pi Roam Coding with project-colored tabs, Planning and Review chats, and the Atlas launch brief docked on the right](docs/media/overview.png)](docs/media/overview.png)
 
-Captured in Pi Roam 1.10.0 using a demo workspace and local mock models. Click a preview to open it at full size.
+*One launch session: Planning and Review have their own chat tabs. The brief stays open on the right.*
 
-### Dock, expand, and restore a pane
+## Install
 
-Open a document beside Chat, pin it to the right, then use the arrows next to its tab title to expand it and restore the original split.
-
-[![A document moves from the Chat tab bar to the right pane, expands, then returns to the split](docs/media/pane-focus.gif)](docs/media/pane-focus.gif)
-
-### Inspect transcript steps without leaving Chat
-
-Thoughts, tool calls, compaction summaries, and handoff notes open on the right. Here, opening a Thought leaves the conversation visible on the left.
-
-[![Clicking Thought opens the Steps tab in the right pane while Chat stays visible](docs/media/transcript-details.gif)](docs/media/transcript-details.gif)
-
-[Still image](docs/media/transcript-details.png)
-
-### Switch sessions by project color
-
-Switch between Atlas and Fieldwork using the colored tabs, then return to the Planning chat and its open brief in Launch review.
-
-[![Switching between blue Atlas tabs and an amber Fieldwork tab, then returning to the last view in Launch review](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
-
-### Scan the sidebar by project
-
-Bold project names and filled layer badges distinguish projects from their indented sessions. Each badge uses the exact color of its project’s tab dots. Project color appears once per heading instead of as a dot on every session row. The active row keeps a subtle tint, and the open-session tabs keep their dots. The style follows Pi Roam’s light and dark themes.
-
-[![The redesigned Coding sidebar in dark and light themes, showing distinct Atlas and Examples API headings above indented sessions](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
-
-### Name a project from its folder
-
-In **New project**, choose a folder and the form uses its name by default. The title is still editable. If you type your own name, changing folders won’t overwrite it.
-
-### Archive or delete from the sidebar
-
-Hover a session in the desktop Coding sidebar or Tab to its controls. **Archive** moves it to the **Archive** section, where it can be restored. **Delete** asks first and permanently removes the session and its contents. Both actions use Pi Roam’s existing permissions. On narrow screens, use the row’s **⋯** menu.
-
-[![Inline Archive and Delete icons beside Release QA in the Coding sidebar](docs/media/sidebar-actions.png)](docs/media/sidebar-actions.png)
-
-### Keep separate chats around a shared brief
-
-Planning and Review have separate histories and can use different models. Both can work alongside the same session document. Find `@Review` under **Chats in this session**, send the reference, and click the chip to open Review.
-
-[![The Chats panel, the @Review picker, and the sent chip opening Review with the launch brief still on the right](docs/media/multi-chat.gif)](docs/media/multi-chat.gif)
-
-[Still image](docs/media/chat-mentions.png)
-
-### Give a new session a shorter title
-
-With Session Namer enabled, Studio Chat answers the first message and the separately selected Quick Title model renames the session to **Onboarding keyboard QA**.
-
-[![After the first reply, a long opening prompt becomes the short session title Onboarding keyboard QA](docs/media/session-namer.gif)](docs/media/session-namer.gif)
-
-[Settings screenshot](docs/media/settings.png)
-
-## Your settings → Session Kit
-
-- **Pane Focus** (on by default, per person). In a desktop split, click the diagonal arrows next to the active tab’s name. Click the inward arrows to restore the split, including its pane sizes. Pi Roam’s built-in zoom command still works (`⌘ ;` then `Z` on Mac, or `Ctrl ;` then `Z` elsewhere).
-- **Tabs beside Chat** (on by default). New Coding views, including documents and Session Settings, open in the same tab bar as Chat. Use **Pin to the right** beside an active view’s name to show it next to Chat, and **Move beside Chat** to bring it back. Thoughts, tool calls, compaction summaries, and handoff notes open on the right automatically. Existing manual splits are left alone.
-- **Session Tabs** (on by default). Opening a session in Coding adds it to the **Open sessions** bar. Switch there to return to the last view you had selected. The × removes a tab, not the session or its work. Open tabs are remembered in this browser. Switching uses Pi Roam’s normal session navigation; it doesn’t keep inactive session views mounted.
-- **Project markers** (on by default). Each project gets its own color, saved on your Pi and shared by its heading and open-session tabs. An existing project’s color may change once when upgrading from the older shared palette. The sidebar uses a colored layer icon (a dot if Sidebar styling is off) and doesn’t repeat it on each session row. Hover a tab dot for the project’s name. Sessions in Global have neutral tab dots. Colors follow the project a session belongs to, not the chat’s current working directory.
-- **Sidebar styling** (on by default, per person). Use heavier project headings, layer icons, and quieter session rows. Turn it off to keep Pi Roam’s native sidebar styling without changing markers or row actions.
-- **Session Namer** (off by default, Pi owner only). Pick a fast, low-cost model from a connected provider, then turn it on. If your chosen provider lists Terra, you can pick it; no model is hard-coded. Keep thinking off or minimal for speed and cost. The naming model can be different from the model in the composer.
-
-After the first successful reply in a session’s main conversation, Session Namer can replace Pi Roam’s first-message title. It sends a short excerpt of the first typed request and final reply to the selected provider. It does not include attachments, tool calls or results, or the rest of the transcript. The selected provider must be available to that session. It does not run a batch over existing sessions, switch providers on failure, or replace a title that differs from the original first-message title. If naming fails or is switched off, Pi Roam’s original name remains.
-
-## Several chats in one session
-
-Click **Chats** at the right of the session tab bar, or choose **Chats** from the session’s **+** menu. Give the chat a name if you like and click **New chat**. It opens a fresh conversation, not a fork or a separate session. Chat histories and model choices are independent. Use the normal model picker in each chat, and use **Pin to the right** or native tab dragging to display chats side by side.
-
-Documents and files remain shared at the session level. Keep a document tab open while switching chats, or reference it with **@** in whichever conversation needs it. Other chats do not automatically receive its transcript. Closing a chat tab doesn’t erase the chat; reopen it from **Chats**. The list is part of the session, so anyone with access can read the chats and session editors can create them.
-
-Type **@** and part of a chat’s name to find it under **Chats in this session**. A sent chip opens that chat. The mention tells the model which chat you mean; it doesn’t send a message there or attach its transcript.
-
-## Installation
-
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.7.1-install`. From the command line:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.7.1-install`. Or run:
 
 ```sh
 pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.7.1-install
 ```
 
-Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.
+Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
 
-For local development, add the checkout’s absolute path as the source instead. Install **one** source at a time: Session Kit keeps the original plugin ID (`fmeira.panefocus`) so an upgrade retains its saved settings. Disable **Session Kit** on the Plugins page to turn off all of its features.
+## Take the tour
 
-### Compatibility and development
+### 1. Pick up where you left off
 
-Tested on Pi Roam 1.10.0. The pane controls use native tab markup and layout operations. Tab placement shares Coding’s version-1 area slot; session history uses its own stored slot. For a model not already loaded in the session, `model-bridge.ts` is a version-pinned compatibility adapter: Pi Roam 1.10 doesn’t expose a public way to load a separate chat model with its revision-bound authorization. The adapter never reads keys from disk or bypasses the session’s provider permissions. Recheck this integration before widening the peer version.
+Open **Launch review**, hop over to **Interview synthesis**, then come back to the exact view you left. The open tabs are remembered in this browser. The **×** closes a tab without removing the session.
 
-Use the matching Pi Roam SDK for development. If that exact SDK version is not available from npm, follow Pi Roam’s local-release instructions to obtain the matching tarballs. Run `npm run check`, `npm test`, and `npm pack --dry-run`. The package ships source and exports `./contract` only.
+A project’s filled sidebar badge matches its tab dots. Sessions in the sidebar stay visually quiet: just the active row gets a tint. Each project’s color is saved on your Pi.
 
-Before publishing to npm, confirm ownership of the `@fmeiraf` npm scope, choose a license, and make the SDK available to users. Then remove the `private` guard, keep `package.json` and `plugin.json` versions in sync, and add a versioned `CHANGELOG.md` entry. This repository is public source; no open-source license has been selected yet.
+[![Switching between Atlas and Fieldwork sessions, then returning to Planning with the launch brief still open](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
 
-To smoke test naming, select a second provider for Session Namer, start a new session on your main model, and check that the sidebar changes after the first reply. Then repeat with Session Namer disabled to verify the built-in title is kept.
+<details>
+<summary>Sidebar shortcuts, project names, and automatic session titles</summary>
+
+[![Current sidebar in dark and light modes with filled project badges and a tinted active session](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
+
+When you create a **New project**, choosing a folder suggests its name. A name you type yourself won’t be replaced. On desktop, hover a session row or Tab to **Archive** and **Delete**. Archive is reversible; Delete asks before permanently removing the session and its contents. On a narrow screen, use the row’s **⋯** menu. [See the row controls](docs/media/sidebar-actions.png)
+
+**Session Namer** is opt-in. The Pi owner picks a connected model, which can be different from the one in Chat. After the first successful reply in a new session’s main chat, it can shorten the opening-message title. Manually chosen titles stay as they are.
+
+[![The opening keyboard QA prompt becomes the short session title Onboarding keyboard QA](docs/media/session-namer.gif)](docs/media/session-namer.gif)
+
+</details>
+
+### 2. Keep planning and review separate, not scattered
+
+Open **Chats** at the right of the tab bar (or from the session’s **+** menu) and create a fresh conversation. Planning and Review can each use their own model and have separate histories. Both can refer to the same session documents and files.
+
+Type `@Review` to find the other chat under **Chats in this session**. After sending the message, click the chip to open Review. It passes the chat’s identity, not its transcript, and doesn’t send a message to Review.
+
+[![The top-bar Chats shortcut opens the chat list; selecting and sending @Review creates a chip that opens Review](docs/media/multi-chat.gif)](docs/media/multi-chat.gif)
+
+<details>
+<summary>Where Chats and Subagents show up</summary>
+
+Use **Chats** in the top bar to create or reopen a conversation. Closing a chat tab leaves its history intact. People with access to the session can read its chats; session editors can create them. [See the @ picker at full size](docs/media/chat-mentions.png)
+
+On Pi Roam 1.10, those conversations can also appear in the native **Subagents** panel above the composer. Opening a chat from Session Kit does not start a delegated task.
+
+[![Pi Roam’s native Subagents panel above the main chat composer, with Planning and Review listed](docs/media/subagents.png)](docs/media/subagents.png)
+
+</details>
+
+### 3. Keep the chat in view, or give the brief the whole pane
+
+Documents and Settings open as tabs beside Chat. **Pin to the right** puts a view next to the conversation; **Move beside Chat** brings it back. In a desktop split, the arrows beside the active tab expand that pane, then restore the split at its previous size.
+
+[![The launch brief starts beside Chat, docks to the right, expands, and restores the split](docs/media/pane-focus.gif)](docs/media/pane-focus.gif)
+
+<details>
+<summary>Open a Thought without losing the conversation</summary>
+
+Thoughts, tool calls, compaction summaries, and handoff notes open on the right automatically. Existing manual splits are left alone. Pi Roam’s native zoom shortcut still works.
+
+[![Clicking a Thought opens Steps on the right while Chat remains visible on the left](docs/media/transcript-details.gif)](docs/media/transcript-details.gif)
+
+[Open the full-size Steps screenshot](docs/media/transcript-details.png)
+
+</details>
+
+*All captures use the current Session Kit 0.7.1 UI in a disposable Pi Roam workspace with local mock models. Click a preview to enlarge it.*
+
+## Settings
+
+Open **Your settings → Session Kit**. Pane Focus, Tabs beside Chat, Session Tabs, Project markers, and Sidebar styling are on by default. Turn off Sidebar styling to return to Pi Roam’s native look without disabling project colors or the row actions. Global sessions have neutral tab dots. [See the settings panel](docs/media/settings.png)
+
+**Naming and privacy.** Session Namer is off by default and only the Pi owner can configure it. If enabled, it sends a short excerpt of the opening typed request and final reply to the selected provider. It doesn’t send attachments, tool calls or results, or the rest of the transcript. The model must be available to the session. If naming is off or fails, the original title remains; existing sessions aren’t renamed in bulk.
