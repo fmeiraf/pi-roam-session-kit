@@ -8,6 +8,13 @@ export const messages = sessionKit.messages({
 		besideChatDescription:
 			"Open new views next to Chat. Pin a tab to the right; thoughts and tool details open there automatically.",
 		sessionTabs: "Session Tabs",
+		archiveAction: "Archive",
+		archiveSession: (name: string) => `Archive “${name}”`,
+		deleteAction: "Delete",
+		deleteSession: (name: string) => `Delete “${name}”`,
+		confirmDeleteSession: (name: string) => `Delete “${name}”?`,
+		deleteSessionWarning:
+			"This permanently deletes the session, including its chats, documents, and other contents. It can’t be undone.",
 		projectMarkers: "Project markers",
 		projectMarkersDescription: "Show matching project colors in the session tabs and sidebar.",
 		sessionTabsDescription: "Keep open Coding sessions in a tab bar and return to each session’s last view.",

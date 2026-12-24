@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0]
+
+- Add inline Archive and Delete icons to the desktop Coding sidebar, including pinned sessions. Delete requires confirmation. Both actions remove the session from the open-session tabs.
+
 ## [0.4.1]
 
 - Add searchable chat mentions to the composer’s `@` picker. Sent mentions open the named chat and include its identity without copying its transcript.

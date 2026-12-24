@@ -45,6 +45,16 @@ const RecentSessions = plugin(sessionKit.name).pageSlot<readonly SessionTab[]>("
 });
 type SessionTab = { readonly session: WorkspaceId; readonly piece: readonly string[] };
 
+/** An archived or deleted session should no longer be offered as an open tab. */
+export function useForgetSessionTab() {
+	const host = useHost();
+	return (session: WorkspaceId) => {
+		const handle = slotOf(host, RecentSessions);
+		const before = handle.read();
+		if (before.some((tab) => tab.session === session)) handle.set(before.filter((tab) => tab.session !== session));
+	};
+}
+
 export function WorkspaceTabsHold() {
 	const [enabled] = usePreference(SessionTabsEnabled);
 	const [place] = usePreference(TabsBesideChat);

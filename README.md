@@ -30,6 +30,12 @@ Switch between Atlas and Fieldwork using the colored tabs, then return to the Pl
 
 [![Switching between blue Atlas tabs and an amber Fieldwork tab, then returning to the last view in Launch review](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
 
+### Archive or delete from the sidebar
+
+Hover a session in the desktop Coding sidebar or Tab to its controls. **Archive** moves it to the **Archive** section, where it can be restored. **Delete** asks first and permanently removes the session and its contents. Both actions use Pi Roam’s existing permissions. On narrow screens, use the row’s **⋯** menu.
+
+[![Inline Archive and Delete icons beside Release QA in the Coding sidebar](docs/media/sidebar-actions.png)](docs/media/sidebar-actions.png)
+
 ### Keep separate chats around a shared brief
 
 Planning and Review have separate histories and can use different models. Both can work alongside the same session document. Find `@Review` under **Chats in this session**, send the reference, and click the chip to open Review.
@@ -66,10 +72,10 @@ Type **@** and part of a chat’s name to find it under **Chats in this session*
 
 ## Installation
 
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.4.1-install`. From the command line:
+In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.5.0-install`. From the command line:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.4.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.5.0-install
 ```
 
 Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.

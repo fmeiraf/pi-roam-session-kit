@@ -1,0 +1,13 @@
+.controls {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.controls:empty {
+	display: none;
+}
+
+.delete:is(:hover, :focus-visible, [data-popup-open]) {
+	color: var(--semantic-color-text-negative);
+}
