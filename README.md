@@ -2,6 +2,50 @@
 
 Optional improvements for Pi Roam Coding: project-colored session tabs, multiple chats with shared documents, view placement, and short titles for new sessions.
 
+[Install Session Kit](#installation) · [See it in action](#see-it-in-action) · [Read the settings guide](#your-settings--session-kit)
+
+[![Pi Roam Coding with project-colored session tabs, the Planning chat selected, and the shared Atlas launch brief open on the right](docs/media/overview.png)](docs/media/overview.png)
+
+## See it in action
+
+Captured in Pi Roam 1.10.0 using a demo workspace and local mock models. Click a preview to open it at full size.
+
+### Dock, expand, and restore a pane
+
+Open a document beside Chat, pin it to the right, then use the arrows next to its tab title to expand it and restore the original split.
+
+[![A document moves from the Chat tab bar to the right pane, expands, then returns to the split](docs/media/pane-focus.gif)](docs/media/pane-focus.gif)
+
+### Inspect transcript steps without leaving Chat
+
+Thoughts, tool calls, compaction summaries, and handoff notes open on the right. Here, opening a Thought leaves the conversation visible on the left.
+
+[![Clicking Thought opens the Steps tab in the right pane while Chat stays visible](docs/media/transcript-details.gif)](docs/media/transcript-details.gif)
+
+[Still image](docs/media/transcript-details.png)
+
+### Switch sessions by project color
+
+Switch between Atlas and Fieldwork using the colored tabs, then return to the Planning chat and its open brief in Launch review.
+
+[![Switching between blue Atlas tabs and an amber Fieldwork tab, then returning to the last view in Launch review](docs/media/session-tabs.gif)](docs/media/session-tabs.gif)
+
+### Keep separate chats around a shared brief
+
+Planning and Review have separate histories and can use different models. Both can work alongside the same session document. Find `@Review` under **Chats in this session**, send the reference, and click the chip to open Review.
+
+[![The Chats panel, the @Review picker, and the sent chip opening Review with the launch brief still on the right](docs/media/multi-chat.gif)](docs/media/multi-chat.gif)
+
+[Still image](docs/media/chat-mentions.png)
+
+### Give a new session a shorter title
+
+With Session Namer enabled, Studio Chat answers the first message and the separately selected Quick Title model renames the session to **Onboarding keyboard QA**.
+
+[![After the first reply, a long opening prompt becomes the short session title Onboarding keyboard QA](docs/media/session-namer.gif)](docs/media/session-namer.gif)
+
+[Settings screenshot](docs/media/settings.png)
+
 ## Your settings → Session Kit
 
 - **Pane Focus** (on by default, per person). In a desktop split, click the diagonal arrows next to the active tab’s name. Click the inward arrows to restore the split, including its pane sizes. Pi Roam’s built-in zoom command still works (`⌘ ;` then `Z` on Mac, or `Ctrl ;` then `Z` elsewhere).
@@ -40,4 +84,4 @@ Use the matching Pi Roam SDK for development. If that exact SDK version is not a
 
 Before publishing to npm, confirm ownership of the `@fmeiraf` npm scope, choose a license, and make the SDK available to users. Then remove the `private` guard, keep `package.json` and `plugin.json` versions in sync, and add a versioned `CHANGELOG.md` entry. This repository is public source; no open-source license has been selected yet.
 
- To smoke test naming, select a second provider for Session Namer, start a new session on your main model, and check that the sidebar changes after the first reply. Then repeat with Session Namer disabled to verify the built-in title is kept.
+To smoke test naming, select a second provider for Session Namer, start a new session on your main model, and check that the sidebar changes after the first reply. Then repeat with Session Namer disabled to verify the built-in title is kept.
