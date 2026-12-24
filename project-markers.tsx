@@ -115,25 +115,26 @@ function RailRowAppearance({
 	const project =
 		markers && location.kind === "ready" ? location.path.findLast((row) => row.kind === Project.name) : undefined;
 	const accent = project && colorOf(project.workspace);
+	const showProjectDot = markers && !styled && kind === Project.name;
 	const [markMount, setMarkMount] = useState<HTMLElement>();
 	const [iconMount, setIconMount] = useState<Element>();
 	useLayoutEffect(() => {
-		if (!markers || !name.isConnected) return;
+		if (!showProjectDot || !name.isConnected) return;
 		// A native title update replaces the name's textContent, so never mount inside it.
 		const mount = document.createElement("span");
 		mount.className = styles.railMount;
 		name.before(mount);
 		setMarkMount(mount);
 		return () => mount.remove();
-	}, [markers, name]);
+	}, [name, showProjectDot]);
 	useLayoutEffect(() => {
 		if (!styled || (kind !== Project.name && kind !== SessionWorkspace.name)) return;
 		const link = name.closest(NATIVE_ROW);
 		const line = link?.parentElement;
 		if (!line) return;
+		if (accent) line.style.setProperty("--sessionkit-rail-accent", accent);
 		if (kind === SessionWorkspace.name) {
 			line.classList.add(sidebar.sessionLine);
-			if (accent) line.style.setProperty("--sessionkit-rail-accent", accent);
 			return () => {
 				line.classList.remove(sidebar.sessionLine);
 				line.style.removeProperty("--sessionkit-rail-accent");
@@ -147,12 +148,13 @@ function RailRowAppearance({
 		if (icon) setIconMount(icon);
 		return () => {
 			line.classList.remove(sidebar.projectLine);
+			line.style.removeProperty("--sessionkit-rail-accent");
 			item?.classList.remove(sidebar.projectItem);
 		};
 	}, [accent, kind, name, styled]);
 	return (
 		<>
-			{markers && markMount?.isConnected ? createPortal(<ProjectDot location={location} />, markMount) : null}
+			{showProjectDot && markMount?.isConnected ? createPortal(<ProjectDot location={location} />, markMount) : null}
 			{styled && iconMount?.isConnected
 				? createPortal(
 						<span className={sidebar.projectGlyph} aria-hidden="true">

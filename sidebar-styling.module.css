@@ -23,6 +23,14 @@
 }
 
 @media (forced-colors: none) {
+	.projectLine {
+		--sessionkit-project-ink: color-mix(
+			in oklab,
+			var(--sessionkit-rail-accent, var(--semantic-color-icon-secondary)) 82%,
+			var(--semantic-color-text-primary)
+		);
+	}
+
 	.sessionLine.sessionLine:has(> [aria-current="page"]) {
 		background: color-mix(
 			in oklab,
@@ -44,12 +52,16 @@
 	inline-size: 1.25rem;
 	block-size: 1.25rem;
 	border-radius: var(--semantic-dimension-radius-small);
-	color: var(--semantic-color-icon-secondary);
+	color: var(--sessionkit-project-ink, var(--semantic-color-icon-secondary));
 }
 
 .projectLine [data-coding-fold][aria-expanded="true"] .projectGlyph {
 	background: var(--semantic-color-background-fill-ghost-neutral-hover);
-	color: var(--semantic-color-text-primary);
+}
+
+/* The project's color stays visible when the native disclosure chevron takes over. */
+.projectLine [data-coding-fold] > span:last-child {
+	color: var(--sessionkit-project-ink, var(--semantic-color-icon-secondary));
 }
 
 .projectGlyph > svg {

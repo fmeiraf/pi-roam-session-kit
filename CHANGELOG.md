@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.1]
+
+- Show project color once in the sidebar heading, on its layer icon, instead of repeating dots next to every session. Keep the active row’s tint and open-tab markers.
+
 ## [0.6.0]
 
 - Give the Coding sidebar bolder project headings, layer icons, indented session rows, and a subtle project tint on the active session. Sidebar styling can be turned off independently of project markers.

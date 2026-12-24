@@ -18,7 +18,8 @@ export const messages = sessionKit.messages({
 		sidebarStyling: "Sidebar styling",
 		sidebarStylingDescription: "Show stronger project headings, layer icons, and quieter session rows in Coding.",
 		projectMarkers: "Project markers",
-		projectMarkersDescription: "Show matching project colors in the session tabs and sidebar.",
+		projectMarkersDescription:
+			"Show project colors on sidebar headings and open tabs, with a subtle tint on the active session.",
 		sessionTabsDescription: "Keep open Coding sessions in a tab bar and return to each session’s last view.",
 		paneDescription: "Show expand and restore controls beside the active tab in a split pane.",
 		namer: "Session Namer",
