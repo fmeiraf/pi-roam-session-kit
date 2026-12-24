@@ -1,0 +1,151 @@
+/* Only replace the expanded rail's New controls while this facet has an alternative to offer. */
+:has(> .split) > :is([data-coding-new], [data-coding-new-more]) {
+	display: none;
+}
+
+.split {
+	--creation-accent: var(--semantic-color-background-fill-selected);
+	display: flex;
+	flex: 1;
+	min-inline-size: 0;
+	border: 1px solid color-mix(in oklab, var(--creation-accent) 50%, var(--semantic-color-border-secondary));
+	border-radius: 0.5rem;
+	background: color-mix(in oklab, var(--creation-accent) 14%, var(--semantic-color-background-surface));
+}
+
+.start,
+.chevron {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	border: 0;
+	border-radius: 0.4375rem;
+	padding: 0 0.625rem;
+	min-block-size: 2.125rem;
+	background: transparent;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.start {
+	flex: 1;
+	min-inline-size: 0;
+	font-weight: var(--semantic-font-weight-ui-selected);
+	white-space: nowrap;
+}
+
+.start small {
+	margin-inline-start: auto;
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	text-overflow: ellipsis;
+}
+
+.chevron {
+	justify-content: center;
+	inline-size: 2.125rem;
+	flex: none;
+	padding: 0;
+	border-inline-start: 1px solid var(--semantic-color-border-secondary);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+:is(.start, .chevron) > svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+	flex: none;
+}
+
+:is(.start, .chevron):is(:hover, [data-popup-open]) {
+	background: color-mix(in oklab, var(--creation-accent) 14%, transparent);
+}
+
+:is(.start, .chevron):focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.menu {
+	inline-size: min(19rem, calc(100vw - 1rem));
+	border-radius: 0.625rem;
+}
+
+.group {
+	padding: 0.35rem 0.625rem 0.2rem;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.choiceWords {
+	display: flex;
+	flex: 1;
+	min-inline-size: 0;
+	flex-direction: column;
+	white-space: normal;
+}
+
+.choiceMain {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.625rem;
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.choiceWords small {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.keys,
+.hint kbd {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	white-space: nowrap;
+}
+
+.projectAction {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+}
+
+.projectAction:empty {
+	display: none;
+}
+
+/* The project + is always visible. The existing menu still appears only on hover/focus on desktop. */
+@media (hover: hover) and (width >= 48rem) {
+	[data-coding-item-of="place"] :has(> [data-coding-row]) :has(> .projectAction) {
+		opacity: 1;
+	}
+
+	[data-coding-item-of="place"]
+		:has(> [data-coding-row]):not(:hover, :focus-within)
+		:has(> .projectAction)
+		> [data-coding-more]:not([data-popup-open]) {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@media (width < 48rem) {
+	:is(.start, .chevron),
+	.projectAction > button {
+		min-block-size: 2.75rem;
+	}
+
+	.chevron,
+	.projectAction > button {
+		min-inline-size: 2.75rem;
+	}
+}

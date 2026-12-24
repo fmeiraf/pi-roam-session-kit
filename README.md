@@ -10,17 +10,17 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.8.1-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.9.0-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.8.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.9.0-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
 
 ## Features
 
-[Sidebar styling](#sidebar-styling) · [Session tabs](#session-tabs) · [Multiple chats](#multiple-chats-and-mentions) · [Pane controls](#view-placement-and-pane-focus) · [Project naming](#project-naming) · [Session naming](#session-naming)
+[New menu and shortcuts](#new-menu-and-shortcuts) · [Sidebar styling](#sidebar-styling) · [Session tabs](#session-tabs) · [Multiple chats](#multiple-chats-and-mentions) · [Pane controls](#view-placement-and-pane-focus) · [Project naming](#project-naming) · [Session naming](#session-naming)
 
 ### Sidebar styling
 
@@ -29,6 +29,19 @@ Session Kit gives Coding’s sidebar compact typography, bold project headings, 
 [![Current sidebar in dark and light modes with filled project badges and a tinted active session](docs/media/sidebar-styling.png)](docs/media/sidebar-styling.png)
 
 Desktop session rows also get inline **Archive** and **Delete** controls on hover and keyboard focus. Archive is reversible; Delete asks for confirmation. On narrow screens, these actions stay in the native row menu. [See the inline controls](docs/media/sidebar-actions.png)
+
+### New menu and shortcuts
+
+The sidebar's **New session** button opens a composer in the project shown on the button. The chevron opens a grouped menu for sessions, projects, documents, and other item types. Every project row also has a **+** that goes straight to that project’s composer. No session is created until you send the first message.
+
+| Action | macOS | Windows/Linux |
+| --- | --- | --- |
+| Start a session in the current project | `⌘ ;` then `N` | `Ctrl ;` then `N` |
+| Open the New project form | `⌘ ;` then `P` | `Ctrl ;` then `P` |
+
+Hover or focus the relevant controls to see shortcut hints. The menu shows the bindings in effect, including changes made in **Your settings → Keyboard shortcuts**. Browser shortcuts like `⌘ T` and `⌘ P` stay untouched.
+
+[![The New split button and creation menu, with project scope and shortcut hints](docs/media/creation-menu.png)](docs/media/creation-menu.png) · [See the project-row +](docs/media/creation-sidebar.png)
 
 ### Session tabs
 
@@ -89,7 +102,7 @@ When enabled, Session Namer sends a short excerpt of the opening typed request a
 
 </details>
 
-*Captured in Pi Roam 1.10.0 with Session Kit 0.8.0–0.8.1, a disposable workspace, and local mock models. Click a preview to enlarge it.*
+*Captured in Pi Roam 1.10.0 with Session Kit 0.8–0.9, a disposable workspace, and local mock models. Click a preview to enlarge it.*
 
 ## Settings
 

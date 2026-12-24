@@ -14,6 +14,7 @@ const ZOOM = "pi.layout.zoom";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { chatMentionPage } from "./chat-mention-web.tsx";
 import { PaneFocusEnabled } from "./contract.ts";
+import { creation } from "./creation.tsx";
 import { messages } from "./messages.ts";
 import { projectMarkers } from "./project-markers.tsx";
 import { projectNameFromFolder } from "./project-name-web.tsx";
@@ -30,6 +31,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, WorkspaceTabsHold);
 	projectMarkers(self);
 	projectNameFromFolder(self);
+	creation(self);
 	railSessionActions(self);
 	sessionKitSettings(self);
 	sessionChatsViews(self);

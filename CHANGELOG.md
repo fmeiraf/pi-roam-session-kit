@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.0]
+
+- Split the Coding sidebar’s New control into a contextual New session action and a grouped creation menu. Add a direct session composer shortcut on project rows.
+- Add conflict-free defaults behind Pi Roam’s `mod+;` prefix: `N` for a session in the current project and `P` for a project. Show the effective bindings in tooltips and the menu.
+
 ## [0.8.1]
 
 - Keep Pi Roam’s native Archive and Restore actions visible inline in the Subagents panel without hiding the row timestamps.
