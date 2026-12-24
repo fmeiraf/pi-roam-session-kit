@@ -7,14 +7,22 @@
 	block-size: 0.5rem;
 }
 
-.railDot {
+.railMount {
 	inset-inline-start: 0;
 	inset-block-start: 50%;
 	position: absolute;
+	display: flex;
 	transform: translateY(-50%);
 }
 
-[data-coding-row-name]:has(> .railDot) {
+.railMount:empty {
+	display: none;
+}
+
+[data-coding-row] :has(> .railMount:not(:empty)) {
 	position: relative;
+}
+
+.railMount:not(:empty) + [data-coding-row-name] {
 	padding-inline-start: 0.9rem;
 }

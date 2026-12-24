@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.1]
+
+- Keep sidebar project markers visible after live session title changes, including a new session’s automatic title. Show the same marker on the project row and its session rows and tabs.
+
 ## [0.5.0]
 
 - Add inline Archive and Delete icons to the desktop Coding sidebar, including pinned sessions. Delete requires confirmation. Both actions remove the session from the open-session tabs.
