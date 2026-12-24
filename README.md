@@ -22,11 +22,13 @@ Type **@** and part of a chat’s name to find it under **Chats in this session*
 
 ## Installation
 
-In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit`. From the command line:
+In **Plugins → Add plugin**, enter `git:github.com/fmeiraf/pi-roam-session-kit@v0.4.1-install`. From the command line:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.4.1-install
 ```
+
+Use the `-install` tag for Git installs. It keeps the same code and peer compatibility as `main`, without the dev dependencies that Git installs would try to resolve against npm.
 
 For local development, add the checkout’s absolute path as the source instead. Install **one** source at a time: Session Kit keeps the original plugin ID (`fmeira.panefocus`) so an upgrade retains its saved settings. Disable **Session Kit** on the Plugins page to turn off all of its features.
 
