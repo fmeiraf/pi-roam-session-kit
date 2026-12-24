@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.8.0-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.8.1-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.8.0-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.8.1-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -49,9 +49,9 @@ Session Kit adds **Chats in this session** to the `@` picker. A sent chip opens 
 
 People with access to the session can read its chats; session editors can create them. [See the @ picker at full size](docs/media/chat-mentions.png)
 
-On Pi Roam 1.10, these conversations can also appear in the native **Subagents** panel above the composer. Session Kit doesn’t start a delegated task when it creates or opens a chat.
+On Pi Roam 1.10, these conversations can also appear in the native **Subagents** panel above the composer. Session Kit doesn’t start a delegated task when it creates or opens a chat. The panel keeps the native **Archive** and **Restore** buttons visible beside the rows when you have permission to use them. Archiving doesn’t erase the conversation; Pi Roam 1.10 doesn’t offer permanent deletion of an individual subagent.
 
-[![Pi Roam’s native Subagents panel above the main chat composer, with Planning and Review listed](docs/media/subagents.png)](docs/media/subagents.png)
+[![Pi Roam’s native Subagents panel above the main chat composer, with inline Archive buttons beside Planning and Review](docs/media/subagents.png)](docs/media/subagents.png)
 
 </details>
 
@@ -89,7 +89,7 @@ When enabled, Session Namer sends a short excerpt of the opening typed request a
 
 </details>
 
-*Captured in Pi Roam 1.10.0 with Session Kit 0.8.0, a disposable workspace, and local mock models. Click a preview to enlarge it.*
+*Captured in Pi Roam 1.10.0 with Session Kit 0.8.0–0.8.1, a disposable workspace, and local mock models. Click a preview to enlarge it.*
 
 ## Settings
 

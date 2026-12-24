@@ -1,0 +1,42 @@
+/* Keep Pi Roam’s own permission-gated buttons, tooltips and handlers. Only move them out of the hover overlay. */
+@media (hover: hover) {
+	[data-subagents-list]
+		:is([data-subagents-rows], [data-subagents-archived])
+		[data-subagents-row]
+		> span:has(> :is([data-subagents-archive], [data-subagents-restore])) {
+		position: static;
+		translate: none;
+		margin-inline-end: var(--subagents-line, 0.5rem);
+		opacity: 1;
+		pointer-events: auto;
+		transition: none;
+	}
+
+	/* The first button's grid holds the name, time, then (only on a failed row) the reason. No overlay to reserve. */
+	[data-subagents-list]
+		:is([data-subagents-rows], [data-subagents-archived])
+		[data-subagents-row]:has(> span > :is([data-subagents-archive], [data-subagents-restore]))
+		> button:first-child
+		> :nth-child(2) {
+		min-inline-size: 0;
+		visibility: visible;
+	}
+
+	[data-subagents-list]
+		[data-subagents-state="failed"]:has(> span > [data-subagents-archive])
+		> button:first-child
+		> :nth-child(3) {
+		padding-inline-end: 0;
+	}
+
+	[data-subagents-list]
+		[data-subagents-row]:has(> span > :is([data-subagents-archive], [data-subagents-restore])):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	[data-subagents-list]
+		[data-subagents-row]:has(> span > :is([data-subagents-archive], [data-subagents-restore])):hover
+		> button:first-child {
+		background: transparent;
+	}
+}

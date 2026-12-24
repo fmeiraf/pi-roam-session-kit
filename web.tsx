@@ -22,6 +22,8 @@ import { sessionChatsViews } from "./session-chats.tsx";
 import { sessionKitSettings } from "./settings.tsx";
 import { WorkspaceTabsHold } from "./workspace-tabs.tsx";
 
+import "./subagents-panel.module.css";
+
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 	pageHold(self, PaneFocusHold);

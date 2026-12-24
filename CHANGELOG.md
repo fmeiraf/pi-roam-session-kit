@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.1]
+
+- Keep Pi Roam’s native Archive and Restore actions visible inline in the Subagents panel without hiding the row timestamps.
+
 ## [0.8.0]
 
 - Give session tabs rounded edges and a project-colored wash on the active tab. Add a matching accent to active pane tabs, and keep Chats visible when the session strip scrolls.
