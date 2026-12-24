@@ -10,7 +10,7 @@ npm pack --dry-run
 
 ## Compatibility boundaries
 
-The pane controls use native tab markup and layout operations. Tab placement shares Coding’s version-1 area slot; open-session history has its own stored slot. Project naming uses the native make form on Pi Roam 1.10.
+The pane controls use native tab markup and layout operations. Tab placement uses Coding’s version-1 area slot and native pane zoom. HTML widgets are identified by thing kind, and HTML files by the Files pane’s encoded path; open-session history has its own stored slot. Project naming uses the native make form on Pi Roam 1.10.
 
 For the separately selected naming model, `model-bridge.ts` is a version-pinned adapter. Pi Roam 1.10 doesn’t expose a public way to load a separate chat model with revision-bound authorization. The adapter doesn’t read keys from disk or bypass the session’s provider permissions. Recheck these integrations before widening the peer version.
 

@@ -43,7 +43,7 @@ export const NamingJob = sessionKit.remote("naming-job", {
 	},
 });
 
-export const TabsBesideChat = sessionKit.preference<boolean>("tabs-beside-chat", {
+export const RightPaneControls = sessionKit.preference<boolean>("tabs-beside-chat", {
 	version: 1,
 	schema: bool(),
 	default: true,

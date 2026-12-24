@@ -3,9 +3,9 @@ import { sessionKit } from "./plugin.ts";
 export const messages = sessionKit.messages({
 	en: {
 		title: "Session Kit",
-		besideChat: "Tabs beside Chat",
-		besideChatDescription:
-			"Open new views next to Chat. Pin a tab to the right; thoughts and tool details open there automatically.",
+		rightPane: "Right pane controls",
+		rightPaneDescription:
+			"Open views on the right with a full-width toggle. HTML pages open full width in the main area.",
 		sessionTabs: "Session Tabs",
 		archiveAction: "Archive",
 		archiveSession: (name: string) => `Archive “${name}”`,

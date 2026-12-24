@@ -1,5 +1,5 @@
 import { IconButton } from "@earendil-works/elanor-react";
-import { arr, obj, str, type ViewId, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { arr, obj, str, type ThingId, type ViewId, WorkspaceId } from "@earendil-works/pi-roam/v1";
 import {
 	ChatBubbleIcon,
 	CloseSmallIcon,
@@ -13,6 +13,7 @@ import {
 	useMe,
 	useNarrowViewport,
 	usePageSlot,
+	useTargetNames,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
 import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
@@ -20,8 +21,18 @@ import { type PaneId, panesOf, paneTree } from "@earendil-works/pi-roam/v1/web/l
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { type Area, CHAT, isInChatGroup, isTranscriptDetail, parseArea, placeNew, toggleDock } from "./area-layout.ts";
-import { SessionTabsEnabled, TabsBesideChat } from "./contract.ts";
+import {
+	type Area,
+	CHAT,
+	isFullWidth,
+	isHtmlFile,
+	leaveHtml,
+	parseArea,
+	placeNew,
+	showHtml,
+	toggleDock,
+} from "./area-layout.ts";
+import { RightPaneControls, SessionTabsEnabled } from "./contract.ts";
 import { sessionKit } from "./plugin.ts";
 import { ProjectMark, useSessionProjectColor } from "./project-markers.tsx";
 import { ChatsPanel } from "./session-chats.tsx";
@@ -57,7 +68,7 @@ export function useForgetSessionTab() {
 
 export function WorkspaceTabsHold() {
 	const [enabled] = usePreference(SessionTabsEnabled);
-	const [place] = usePreference(TabsBesideChat);
+	const [place] = usePreference(RightPaneControls);
 	const narrow = useNarrowViewport();
 	const route = useRoute();
 	// Coding's rail Settings link can briefly arrive as an at-address or a Settings face
@@ -80,7 +91,7 @@ export function WorkspaceTabsHold() {
 			{enabled && valid ? (
 				<SessionStrip frame={valid} active={target} piece={settled ? route.piece : undefined} />
 			) : null}
-			{place && !narrow && target && valid ? <DocumentTabs key={target} session={target} frame={valid} /> : null}
+			{place && !narrow && target && valid ? <ViewTabs key={target} session={target} frame={valid} /> : null}
 		</>
 	);
 }
@@ -110,29 +121,66 @@ function useMount(selector: string | undefined, enabled: boolean) {
 	return element;
 }
 
-function DocumentTabs({ session, frame }: { readonly session: WorkspaceId; readonly frame: HTMLElement }) {
+function ViewTabs({ session, frame }: { readonly session: WorkspaceId; readonly frame: HTMLElement }) {
 	const handle = slotOf(useHost(), Areas, session);
 	const [area] = usePageSlot(Areas, session);
 	const [tabs, setTabs] = useState<readonly HTMLElement[]>([]);
+	const requested = useRef<{ pane: PaneId; expires: number } | undefined>(undefined);
+	const schedule = useRef<(() => void) | undefined>(undefined);
+	const panes = useMemo(() => panesOf(area.tree), [area.tree]);
+	const things = panes.filter((pane) => pane.startsWith("thing:")).map((pane) => pane.slice(6) as ThingId);
+	const names = useTargetNames({ things, at: session });
+	const html = useMemo(
+		() =>
+			new Set(
+				panes.filter(
+					(pane) =>
+						isHtmlFile(pane) ||
+						(pane.startsWith("thing:") &&
+							names.things.get(pane.slice(6) as ThingId)?.kind === "pi.html-widgets.widget"),
+				),
+			),
+		[panes, names.things],
+	);
+	const htmlNow = useRef(html);
+	useLayoutEffect(() => {
+		htmlNow.current = html;
+		schedule.current?.();
+	}, [html]);
 	useLayoutEffect(() => {
 		const container = frame.querySelector<HTMLElement>(AREA);
 		if (!container) return;
 		// Observe the committed native tree, rather than pretending that opening a document is a drag.
 		let before = new Set(panesOf(handle.read().tree));
 		let lastFocus: PaneId | undefined = handle.read().recent[0];
+		let handledHtml: PaneId | undefined;
 		let pending: number | undefined;
-		const detach = handle.subscribe(() => {
+		const sync = () => {
 			if (pending !== undefined) return;
 			pending = requestAnimationFrame(() => {
 				pending = undefined;
 				const current = handle.read();
 				const focused = current.recent[0] ?? (container.dataset.codingArea as PaneId | undefined);
-				const next = placeNew(current, before, focused, lastFocus);
+				let next = placeNew(current, before, focused, lastFocus, htmlNow.current);
+				const focusedHtml = focused && (htmlNow.current.has(focused) || isHtmlFile(focused)) ? focused : undefined;
+				if (focusedHtml && focusedHtml !== handledHtml) next = showHtml(next, focusedHtml);
+				else if (!focusedHtml && handledHtml && focused) next = leaveHtml(next);
+				handledHtml = focusedHtml;
+				const request = requested.current;
+				if (request && (request.pane === focused || request.expires < performance.now())) {
+					requested.current = undefined;
+					if (!focusedHtml && request.pane === focused && request.expires >= performance.now()) {
+						next = toggleDock(next, focused);
+					}
+				}
 				lastFocus = focused;
 				before = new Set(panesOf(next.tree));
 				if (next !== current && container.isConnected) handle.set(next);
 			});
-		});
+		};
+		const detach = handle.subscribe(sync);
+		schedule.current = sync;
+		sync();
 		const scan = () => {
 			const next = [...container.querySelectorAll<HTMLElement>(ACTIVE_TABS)].filter(
 				(tab) => tab.closest("[data-pane-layout]")?.parentElement === container && tab.dataset.paneTab !== CHAT,
@@ -164,24 +212,40 @@ function DocumentTabs({ session, frame }: { readonly session: WorkspaceId; reado
 		scan();
 		return () => {
 			observer.disconnect();
+			schedule.current = undefined;
 			detach();
 			if (pending !== undefined) cancelAnimationFrame(pending);
 		};
 	}, [frame, handle]);
 	return tabs.map((tab) => {
 		const pane = tab.dataset.paneTab as PaneId | undefined;
-		if (!pane || isTranscriptDetail(pane)) return null;
-		const inline = isInChatGroup(area, pane);
-		const label = inline ? "Pin to the right" : "Move beside Chat";
+		if (
+			!pane ||
+			html.has(pane) ||
+			(names.loading && pane.startsWith("thing:") && !names.things.has(pane.slice(6) as ThingId))
+		)
+			return null;
+		const full = isFullWidth(area, pane);
+		const label = full ? "Pin to the right" : "Open full width";
 		return createPortal(
 			<IconButton
 				className={styles.dock}
 				type="button"
 				aria-label={label}
 				title={label}
-				onClick={() => handle.set((current) => toggleDock(current, pane))}
+				onClick={() => {
+					requested.current = undefined;
+					const current = handle.read();
+					if (isFullWidth(current, pane) || current.recent[0] === pane) {
+						handle.set((value) => toggleDock(value, pane));
+					} else {
+						// Focus through Coding's native tab so zoom doesn't immediately end on the old focus.
+						requested.current = { pane, expires: performance.now() + 1500 };
+						tab.querySelector<HTMLElement>('[role="tab"]')?.click();
+					}
+				}}
 			>
-				{inline ? <DockToRightIcon /> : <DockToRightIcon className={styles.undock} />}
+				{full ? <DockToRightIcon /> : <DockToRightIcon className={styles.undock} />}
 			</IconButton>,
 			tab,
 			pane,

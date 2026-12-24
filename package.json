@@ -1,6 +1,6 @@
 {
 	"name": "@fmeiraf/pi-roam-session-kit",
-	"version": "0.10.1",
+	"version": "0.11.0",
 	"private": true,
 	"type": "module",
 	"peerDependencies": {

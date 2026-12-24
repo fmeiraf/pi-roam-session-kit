@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.11.0]
+
+- Open new Coding views in the right pane by default. The dock button switches between the split and a full-width view.
+- Open HTML widgets and HTML files full width in the main tab bar. Sessions still open as standalone session tabs.
+
 ## [0.10.1]
 
 - Ask Session Namer for short, plain-language titles about the main task. Keep Pi Roam’s original title if the model returns a long or slug-like name.

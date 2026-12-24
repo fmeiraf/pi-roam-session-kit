@@ -10,10 +10,10 @@ Session Kit changes how Coding lays out projects, sessions, and views. It also a
 
 ## Install
 
-In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.10.1-install`. Or run:
+In Pi Roam, go to **Plugins → Add plugin** and paste `git:github.com/fmeiraf/pi-roam-session-kit@v0.11.0-install`. Or run:
 
 ```sh
-pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.10.1-install
+pi-roam plugin install git:github.com/fmeiraf/pi-roam-session-kit@v0.11.0-install
 ```
 
 Tested on **Pi Roam 1.10.0**. Use the `-install` tag for Git installs. If you already use a local checkout, update that source instead of adding a second copy. [Development and packaging](docs/development.md)
@@ -72,14 +72,14 @@ On Pi Roam 1.10, these conversations can also appear in the native **Subagents**
 
 ### View placement and docking
 
-Session Kit opens documents and Settings as tabs beside Chat rather than in a new split. **Pin to the right** and **Move beside Chat** change a view’s placement. Active view tabs have a small accent in the session’s project color.
+On desktop, documents, Settings, and other views open in the **right pane**. On the active view tab, use **Open full width** to hide the split and **Pin to the right** to bring it back. HTML widgets and `.html` / `.htm` files open full width as tabs in the main area beside Chat. Sessions themselves open in the separate **Open sessions** bar, never inside a right pane. On narrow screens, Pi Roam shows one view at a time.
 
-[![The launch brief starts beside Chat, docks to the right, then returns to the Chat tab bar](docs/media/pane-docking.gif)](docs/media/pane-docking.gif)
+[![The launch brief opens on the right, switches to full width and back, and the HTML preview opens in the main area](docs/media/pane-docking.gif)](docs/media/pane-docking.gif)
 
 <details>
 <summary>Transcript detail placement</summary>
 
-Thoughts, tool calls, compaction summaries, and handoff notes automatically open on the right. Existing manual splits and Pi Roam’s native zoom shortcut are unchanged.
+Thoughts, tool calls, compaction summaries, and handoff notes automatically open on the right. Full-width mode keeps existing splits in place and uses Pi Roam’s native zoom.
 
 [![Clicking a Thought opens Steps on the right while Chat remains visible on the left](docs/media/transcript-details.gif)](docs/media/transcript-details.gif)
 
@@ -104,8 +104,8 @@ When enabled, Session Namer sends a short excerpt of the first typed request to 
 
 </details>
 
-*Captured in Pi Roam 1.10.0 with Session Kit 0.9–0.10, a disposable workspace, and local mock models. Click a preview to enlarge it.*
+*Captured in Pi Roam 1.10.0 with Session Kit 0.9–0.11, a disposable workspace, and local mock models. Click a preview to enlarge it.*
 
 ## Settings
 
-Open **Your settings → Session Kit**. Tabs beside Chat, Session Tabs, Project markers, and Sidebar styling are on by default. Turn off Sidebar styling to return to Pi Roam’s native look without disabling project colors or inline row actions. [See the settings panel](docs/media/settings.png)
+Open **Your settings → Session Kit**. Right pane controls, Session Tabs, Project markers, and Sidebar styling are on by default. Turn off Sidebar styling to return to Pi Roam’s native look without disabling project colors or inline row actions. [See the settings panel](docs/media/settings.png)

@@ -16,10 +16,10 @@ import { preferenceSection, usePreference } from "@earendil-works/pi-roam/v1/web
 import { ModelPicker, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
 import {
 	ProjectMarkersEnabled,
+	RightPaneControls,
 	SessionKitSettings,
 	SessionTabsEnabled,
 	SidebarStylingEnabled,
-	TabsBesideChat,
 } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -35,8 +35,8 @@ export function sessionKitSettings(self: FacetSelf) {
 function Settings() {
 	const { t } = useMessages(messages);
 	const me = useMe();
-	const [besideChat, setBesideChat] = usePreference(TabsBesideChat);
-	const besideAction = useAction();
+	const [rightPane, setRightPane] = usePreference(RightPaneControls);
+	const rightPaneAction = useAction();
 	const [sessionTabs, setSessionTabs] = usePreference(SessionTabsEnabled);
 	const tabsAction = useAction();
 	const [projectMarks, setProjectMarks] = usePreference(ProjectMarkersEnabled);
@@ -47,13 +47,13 @@ function Settings() {
 		<>
 			<RowList>
 				<SwitchRow
-					label={t("besideChat")}
-					description={t("besideChatDescription")}
-					checked={besideChat}
-					disabled={besideAction.pending}
-					onChange={(value) => void besideAction.run((ctx) => setBesideChat(value, ctx))}
+					label={t("rightPane")}
+					description={t("rightPaneDescription")}
+					checked={rightPane}
+					disabled={rightPaneAction.pending}
+					onChange={(value) => void rightPaneAction.run((ctx) => setRightPane(value, ctx))}
 				/>
-				<ErrorLine text={besideAction.error} />
+				<ErrorLine text={rightPaneAction.error} />
 				<SwitchRow
 					label={t("sessionTabs")}
 					description={t("sessionTabsDescription")}

@@ -51,28 +51,64 @@ export function isTranscriptDetail(pane: PaneId): boolean {
 	return DETAILS.has(pane.split("/", 1)[0] ?? "");
 }
 
-/** Only place fresh views, except chat details, which return to the right when opened again. */
-export function placeNew(area: Area, before: ReadonlySet<PaneId>, focused?: PaneId, lastFocus?: PaneId): Area {
-	const chat = groupOf(area.tree, CHAT);
-	if (!chat) return area;
+/** A local HTML file in the native Files pane is addressed by its encoded path. */
+export function isHtmlFile(pane: PaneId): boolean {
+	if (!pane.startsWith("side:pi.files.file/")) return false;
+	try {
+		return /\.html?$/iu.test(decodeURIComponent(pane.split("/").at(-1) ?? ""));
+	} catch {
+		return false;
+	}
+}
+
+/** Place fresh views on the right, except HTML tabs, which share the main Chat group. */
+export function placeNew(
+	area: Area,
+	before: ReadonlySet<PaneId>,
+	focused?: PaneId,
+	lastFocus?: PaneId,
+	html?: ReadonlySet<PaneId>,
+): Area {
 	let tree = area.tree;
+	let lastThing = area.lastThing;
 	for (const pane of panesOf(area.tree)) {
-		if (pane === CHAT || isTranscriptDetail(pane) || before.has(pane)) continue;
-		tree = keepPane(tree, pane);
-		if (groupOf(tree, pane)?.paneGroup !== chat.paneGroup) {
-			tree = applyPaneEdit(tree, { kind: "move", pane, paneGroup: chat.paneGroup, before: null });
+		if (pane === CHAT) continue;
+		const fresh = !before.has(pane);
+		const detail = isTranscriptDetail(pane);
+		if (!fresh && !(detail && pane === focused && focused !== lastFocus)) continue;
+		if (fresh) tree = keepPane(tree, pane);
+		if (html?.has(pane)) {
+			tree = putOnLeft(tree, pane, pane === focused);
+			continue;
 		}
+		const placed = pinRight(tree, pane, pane === focused);
+		if (placed !== tree && !detail) lastThing = groupOf(placed, pane)?.paneGroup ?? lastThing;
+		tree = fresh && pane === focused ? zoomPane(placed, null) : placed;
 	}
-	if (tree !== area.tree) {
-		const shown = focused && groupOf(tree, focused)?.paneGroup === chat.paneGroup ? focused : chat.active;
-		if (shown) tree = activatePane(tree, shown);
-	}
-	for (const pane of panesOf(area.tree)) {
-		if (isTranscriptDetail(pane) && (!before.has(pane) || (pane === focused && focused !== lastFocus))) {
-			tree = pinRight(tree, pane, pane === focused);
-		}
-	}
+	return tree === area.tree ? area : updated(area, tree, lastThing);
+}
+
+/** HTML uses the main tab bar at full width; existing side groups stay in the native tree. */
+export function showHtml(area: Area, pane: PaneId): Area {
+	const tree = putOnLeft(area.tree, pane, true);
 	return tree === area.tree ? area : updated(area, tree);
+}
+
+/** Chat shares the HTML tab's group; native zoom won't end when focus stays in that group. */
+export function leaveHtml(area: Area): Area {
+	const tree = groupOf(area.tree, CHAT)?.zoomed ? zoomPane(area.tree, null) : area.tree;
+	return tree === area.tree ? area : { ...area, tree };
+}
+
+function putOnLeft(tree: PaneNode, pane: PaneId, show: boolean): PaneNode {
+	const chat = groupOf(tree, CHAT);
+	const source = groupOf(tree, pane);
+	if (!chat || !source || pane === CHAT) return tree;
+	const next =
+		source === chat ? tree : applyPaneEdit(tree, { kind: "move", pane, paneGroup: chat.paneGroup, before: null });
+	if (!show) return chat.active ? activatePane(next, chat.active) : next;
+	const active = groupOf(next, pane)?.active === pane ? next : activatePane(next, pane);
+	return active.kind === "split" ? zoomPane(active, pane) : active;
 }
 
 function pinRight(tree: PaneNode, pane: PaneId, show: boolean): PaneNode {
@@ -80,31 +116,31 @@ function pinRight(tree: PaneNode, pane: PaneId, show: boolean): PaneNode {
 	if (!chat) return tree;
 	const right = neighbourOf(tree, CHAT, "right");
 	if (right?.tabs.includes(pane)) return tree;
-	const plain = zoomPane(tree, null);
 	const next = right
-		? applyPaneEdit(plain, { kind: "move", pane, paneGroup: right.paneGroup, before: null })
-		: splitPane(plain, pane, chat.paneGroup, "right");
-	return show ? activatePane(activatePane(next, CHAT), pane) : next;
+		? applyPaneEdit(tree, { kind: "move", pane, paneGroup: right.paneGroup, before: null })
+		: splitPane(tree, pane, chat.paneGroup, "right");
+	if (!show && right?.active) return activatePane(next, right.active);
+	return next;
 }
 
-export function isInChatGroup(area: Area, pane: PaneId): boolean {
-	return groupOf(area.tree, pane)?.tabs.includes(CHAT) === true;
+/** A legacy tab beside Chat is already full width when its group is the only group. */
+export function isFullWidth(area: Area, pane: PaneId): boolean {
+	return area.tree.kind === "group" || groupOf(area.tree, pane)?.zoomed === true;
 }
 
 export function toggleDock(area: Area, pane: PaneId): Area {
-	const chat = groupOf(area.tree, CHAT);
-	const source = groupOf(area.tree, pane);
-	if (pane === CHAT || !chat || !source) return area;
-	const tree = keepPane(zoomPane(area.tree, null), pane);
-	if (source.paneGroup === chat.paneGroup) return updated(area, pinRight(tree, pane, true));
-	return updated(area, applyPaneEdit(tree, { kind: "move", pane, paneGroup: chat.paneGroup, before: null }));
+	if (pane === CHAT || !groupOf(area.tree, pane)) return area;
+	const tree = keepPane(area.tree, pane);
+	if (isFullWidth(area, pane)) {
+		const docked = pinRight(zoomPane(tree, null), pane, true);
+		return updated(area, docked, groupOf(docked, pane)?.paneGroup);
+	}
+	return updated(area, zoomPane(activatePane(tree, pane), pane));
 }
 
-function updated(area: Area, tree: PaneNode): Area {
-	const chat = groupOf(tree, CHAT);
-	const lastThing =
-		area.lastThing !== chat?.paneGroup && groupsOf(tree).some((group) => group.paneGroup === area.lastThing)
-			? area.lastThing
-			: null;
+function updated(area: Area, tree: PaneNode, target = area.lastThing): Area {
+	const lastThing = groupsOf(tree).some((group) => !group.tabs.includes(CHAT) && group.paneGroup === target)
+		? target
+		: null;
 	return { ...area, tree, lastThing };
 }

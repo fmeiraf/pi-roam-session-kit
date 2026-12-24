@@ -25,10 +25,10 @@ import {
 	NamerSettings,
 	NamingJob,
 	ProjectMarkersEnabled,
+	RightPaneControls,
 	SessionKitSettings,
 	SessionTabsEnabled,
 	SidebarStylingEnabled,
-	TabsBesideChat,
 	TitleModel,
 	TitleText,
 } from "./contract.ts";
@@ -62,7 +62,7 @@ const KEY = { key: "namer" } as const;
 
 export default defineFacet((host, self) => {
 	serveProjectColors(host);
-	self.contribute(Preferences, [ProjectMarkersEnabled, SessionTabsEnabled, SidebarStylingEnabled, TabsBesideChat]);
+	self.contribute(Preferences, [ProjectMarkersEnabled, SessionTabsEnabled, SidebarStylingEnabled, RightPaneControls]);
 	host.serve(Store, (_params, store) => {
 		const config = store.table(Config);
 		const attempts = store.table(Attempts);
